@@ -26,6 +26,8 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
             }
         }
     </script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/favicon.svg">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
 
