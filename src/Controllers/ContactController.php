@@ -3,99 +3,103 @@ declare(strict_types=1);
 
 namespace PayProme\Controllers;
 
+use Nyholm\Psr7\Response;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
-use PayProme\Services\ViewRenderer;
 
-class ContactController
+final class ContactController
 {
     public function showForm(ServerRequestInterface $request): ResponseInterface
     {
-        return ViewRenderer::render('contact', [
-            'title' => 'Contact & BBPS Dispute Support - PayProme',
-            'csrf_token' => $_SESSION['csrf_token'] ?? '',
-            'success' => null,
-            'error' => null,
-        ]);
+        return $this->renderView();
     }
 
     public function submitForm(ServerRequestInterface $request): ResponseInterface
     {
-        $data = (array) $request->getParsedBody();
+        $body = (array)$request->getParsedBody();
 
-        if (!empty($data['website_url'])) {
-            return ViewRenderer::render('contact', [
-                'title' => 'Contact & BBPS Dispute Support - PayProme',
-                'csrf_token' => $_SESSION['csrf_token'] ?? '',
-                'success' => 'Thank you! Your message has been received.',
-                'error' => null,
-            ]);
+        // Honeypot anti-spam check (bots fill hidden fields)
+        if (!empty($body['website_url'])) {
+            return $this->renderView('Thank you! Your message has been received.', 'success');
         }
 
-        $name    = htmlspecialchars(trim((string) ($data['name'] ?? '')), ENT_QUOTES, 'UTF-8');
-        $email   = filter_var(trim((string) ($data['email'] ?? '')), FILTER_SANITIZE_EMAIL);
-        $phone   = htmlspecialchars(trim((string) ($data['phone'] ?? '')), ENT_QUOTES, 'UTF-8');
-        $txnId   = htmlspecialchars(trim((string) ($data['txn_id'] ?? 'N/A')), ENT_QUOTES, 'UTF-8');
-        $type    = htmlspecialchars(trim((string) ($data['query_type'] ?? 'General')), ENT_QUOTES, 'UTF-8');
-        $message = htmlspecialchars(trim((string) ($data['message'] ?? '')), ENT_QUOTES, 'UTF-8');
+        // Strict Input Sanitization & Header Injection Prevention
+        $name    = trim(strip_tags((string)($body['name'] ?? '')));
+        $email   = filter_var(trim((string)($body['email'] ?? '')), FILTER_SANITIZE_EMAIL);
+        $phone   = preg_replace('/[^0-9+]/', '', (string)($body['phone'] ?? ''));
+        $txnId   = preg_replace('/[^a-zA-Z0-9_-]/', '', (string)($body['txn_id'] ?? 'N/A'));
+        $subject = trim(strip_tags((string)($body['subject'] ?? 'General Inquiry')));
+        $message = trim(strip_tags((string)($body['message'] ?? '')));
 
-        if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $message === '') {
-            return ViewRenderer::render('contact', [
-                'title' => 'Contact & BBPS Dispute Support - PayProme',
-                'csrf_token' => $_SESSION['csrf_token'] ?? '',
-                'success' => null,
-                'error' => 'Please enter a valid name, email address, and message.',
-            ]);
+        if (strlen($name) < 2 || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($message) < 10) {
+            return $this->renderView('Please enter a valid name, email address, and message (at least 10 characters).', 'error');
         }
 
-        $apiKey = $_ENV['BREVO_API_KEY'] ?? getenv('BREVO_API_KEY') ?: '';
-        $mailTo = $_ENV['MAIL_TO'] ?? getenv('MAIL_TO') ?: 'payprome.official@gmail.com';
+        try {
+            $apiKey = $_ENV['BREVO_API_KEY'] ?? getenv('BREVO_API_KEY') ?: '';
+            $mailTo = $_ENV['MAIL_TO'] ?? getenv('MAIL_TO') ?: 'payprome.official@gmail.com';
 
-        $payload = json_encode([
-            'sender' => ['name' => 'PayProme Support Desk', 'email' => $mailTo],
-            'to' => [['email' => $mailTo, 'name' => 'PayProme Official']],
-            'replyTo' => ['email' => $email, 'name' => $name],
-            'subject' => "[PayProme {$type}] Query from {$name}",
-            'htmlContent' => "<h3>New PayProme Support Request</h3>
-                <p><strong>Name:</strong> {$name}</p>
-                <p><strong>Email:</strong> {$email}</p>
-                <p><strong>Mobile:</strong> {$phone}</p>
-                <p><strong>BBPS Txn ID:</strong> {$txnId}</p>
-                <p><strong>Category:</strong> {$type}</p>
-                <p><strong>Message:</strong><br>" . nl2br($message) . "</p>"
-        ]);
+            $htmlBody = "
+                <div style='font-family: Arial, sans-serif; border:1px solid #e2e8f0; border-radius:8px; padding:20px;'>
+                    <h2 style='color:#003B95; margin-top:0;'>New Customer Query — PayProme.com</h2>
+                    <p><strong>Name:</strong> " . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . "</p>
+                    <p><strong>Email:</strong> " . htmlspecialchars($email, ENT_QUOTES, 'UTF-8') . "</p>
+                    <p><strong>Mobile:</strong> " . htmlspecialchars($phone, ENT_QUOTES, 'UTF-8') . "</p>
+                    <p><strong>BBPS Transaction ID:</strong> " . htmlspecialchars($txnId, ENT_QUOTES, 'UTF-8') . "</p>
+                    <p><strong>Category:</strong> " . htmlspecialchars($subject, ENT_QUOTES, 'UTF-8') . "</p>
+                    <hr style='border:none; border-top:1px solid #e2e8f0;'>
+                    <p><strong>Message:</strong><br>" . nl2br(htmlspecialchars($message, ENT_QUOTES, 'UTF-8')) . "</p>
+                </div>
+            ";
 
-        $ch = curl_init('https://api.brevo.com/v3/smtp/email');
-        curl_setopt_array($ch, [
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_POST => true,
-            CURLOPT_TIMEOUT => 15,
-            CURLOPT_HTTPHEADER => [
-                'accept: application/json',
-                'api-key: ' . $apiKey,
-                'content-type: application/json'
-            ],
-            CURLOPT_POSTFIELDS => $payload,
-        ]);
-
-        $response = curl_exec($ch);
-        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
-
-        if ($httpCode >= 200 && $httpCode < 300) {
-            return ViewRenderer::render('contact', [
-                'title' => 'Contact & BBPS Dispute Support - PayProme',
-                'csrf_token' => $_SESSION['csrf_token'] ?? '',
-                'success' => 'Your message has been sent successfully! Our BBPS support team will contact you shortly.',
-                'error' => null,
+            $payload = json_encode([
+                'sender'      => ['name' => 'PayProme Support Desk', 'email' => $mailTo],
+                'to'          => [['email' => $mailTo, 'name' => 'PayProme Official']],
+                'replyTo'     => ['email' => $email, 'name' => $name],
+                'subject'     => "[PayProme Contact] {$subject} - {$name}",
+                'htmlContent' => $htmlBody,
             ]);
-        }
 
-        return ViewRenderer::render('contact', [
-            'title' => 'Contact & BBPS Dispute Support - PayProme',
-            'csrf_token' => $_SESSION['csrf_token'] ?? '',
-            'success' => null,
-            'error' => 'Unable to send email right now. Please write directly to payprome.official@gmail.com.',
-        ]);
+            $ch = curl_init('https://api.brevo.com/v3/smtp/email');
+            curl_setopt_array($ch, [
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_POST           => true,
+                CURLOPT_TIMEOUT        => 15,
+                CURLOPT_HTTPHEADER     => [
+                    'accept: application/json',
+                    'api-key: ' . $apiKey,
+                    'content-type: application/json',
+                ],
+                CURLOPT_POSTFIELDS     => $payload,
+            ]);
+
+            $response = curl_exec($ch);
+            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_close($ch);
+
+            if ($httpCode >= 200 && $httpCode < 300) {
+                return $this->renderView('Your message has been sent successfully to our support team. We will reply within 24 hours.', 'success');
+            }
+
+            error_log("Brevo API Error ({$httpCode}): " . (string)$response);
+            return $this->renderView('Unable to send email right now. Please email us directly at payprome.official@gmail.com.', 'error');
+        } catch (\Throwable $e) {
+            error_log('Mail Error: ' . $e->getMessage());
+            return $this->renderView('Unable to send email right now. Please email us directly at payprome.official@gmail.com.', 'error');
+        }
+    }
+
+    private function renderView(?string $alert = null, string $alertType = 'success'): ResponseInterface
+    {
+        $title = 'Contact Us & BBPS Complaint Support - PayProme';
+        ob_start();
+        require dirname(__DIR__) . '/Views/contact.php';
+        $content = ob_get_clean();
+
+        ob_start();
+        require dirname(__DIR__) . '/Views/layout.php';
+        $html = (string)ob_get_clean();
+
+        return new Response(200, ['Content-Type' => 'text/html; charset=UTF-8'], $html);
     }
 }
