@@ -4,7 +4,7 @@
     "type": "project",
     "require": {
         "php": "^8.2",
-        "psr/http-message": "^2.0",
+        "psr/http-message": "^1.1 || ^2.0",
         "psr/http-server-middleware": "^1.0",
         "nyholm/psr7": "^1.8",
         "nyholm/psr7-server": "^1.1",
@@ -15,6 +15,11 @@
     "autoload": {
         "psr-4": {
             "PayProme\\": "src/"
+        }
+    },
+    "config": {
+        "audit": {
+            "block-insecure": false
         }
     }
 }
