@@ -9,7 +9,7 @@ use PayProme\Services\ViewRenderer;
 
 class ContactController
 {
-    public function show(ServerRequestInterface $request): ResponseInterface
+    public function showForm(ServerRequestInterface $request): ResponseInterface
     {
         return ViewRenderer::render('contact', [
             'title' => 'Contact & BBPS Dispute Support - PayProme',
@@ -19,7 +19,7 @@ class ContactController
         ]);
     }
 
-    public function submit(ServerRequestInterface $request): ResponseInterface
+    public function submitForm(ServerRequestInterface $request): ResponseInterface
     {
         $data = (array) $request->getParsedBody();
 
