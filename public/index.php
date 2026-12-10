@@ -11,6 +11,7 @@ use PayProme\Controllers\PageController;
 use PayProme\Middleware\CsrfMiddleware;
 use PayProme\Middleware\RateLimitMiddleware;
 use PayProme\Middleware\SecurityHeadersMiddleware;
+use PayProme\Controllers\OfferController;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -45,6 +46,7 @@ $router->get('/terms', [PageController::class, 'terms']);
 $router->get('/privacy', [PageController::class, 'privacy']);
 $router->get('/refund-policy', [PageController::class, 'refund']);
 $router->get('/contact', [ContactController::class, 'showForm']);
+$router->get('/offers', [OfferController::class, 'index']);
 $router->post('/contact', [ContactController::class, 'submitForm']);
 
 // Dispatch Request
