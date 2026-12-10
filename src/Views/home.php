@@ -19,21 +19,21 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
                     Pay Electricity, Mobile, FASTag &amp; Loan EMI via Bharat Connect (BBPS), grab verified shopping coupons, and book flights, buses, hotels &amp; movies with extra savings.
                 </p>
 
-                <!-- 4 Core Services Quick Pills -->
+                <!-- 4 Core Services Quick Pills (Direct Category Links) -->
                 <div class="grid grid-cols-2 gap-2.5 pt-1">
-                    <a href="#bbps-services" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl px-3.5 py-2.5 transition">
+                    <a href="#bbps-services" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl px-3.5 py-2.5 transition">
                         <i class="fa-solid fa-bolt text-promeCyan text-sm"></i>
                         <span class="text-xs font-bold text-white">Recharge &amp; Bills</span>
                     </a>
-                    <a href="/offers" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl px-3.5 py-2.5 transition">
+                    <a href="/offers?tab=coupons" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl px-3.5 py-2.5 transition">
                         <i class="fa-solid fa-tags text-amber-300 text-sm"></i>
                         <span class="text-xs font-bold text-white">Coupons &amp; Deals</span>
                     </a>
-                    <a href="#travel-shopping-hub" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl px-3.5 py-2.5 transition">
+                    <a href="/offers?tab=shopping" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl px-3.5 py-2.5 transition">
                         <i class="fa-solid fa-bag-shopping text-emerald-300 text-sm"></i>
                         <span class="text-xs font-bold text-white">Online Shopping</span>
                     </a>
-                    <a href="#travel-shopping-hub" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl px-3.5 py-2.5 transition">
+                    <a href="/offers?tab=travel" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl px-3.5 py-2.5 transition">
                         <i class="fa-solid fa-plane-departure text-sky-300 text-sm"></i>
                         <span class="text-xs font-bold text-white">Ticket &amp; Travel</span>
                     </a>
@@ -186,7 +186,7 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
     </div>
 </section>
 
-<!-- 4-Pillar Super App Hub: Recharge, Coupons, Online Shopping & Ticket Booking -->
+<!-- 4-Pillar Super App Hub: Exact Destination per Card -->
 <section id="travel-shopping-hub" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-4">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-7 gap-2">
         <div>
@@ -216,7 +216,7 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
         </a>
 
         <!-- Card 2: Coupons & Promo Codes -->
-        <a href="/offers" class="group bg-white rounded-2xl border border-slate-200 hover:border-amber-500 p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+        <a href="/offers?tab=coupons" class="group bg-white rounded-2xl border border-slate-200 hover:border-amber-500 p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
             <div>
                 <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 group-hover:bg-amber-500 group-hover:text-white flex items-center justify-center text-xl transition mb-4">
                     <i class="fa-solid fa-ticket"></i>
@@ -232,137 +232,35 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
         </a>
 
         <!-- Card 3: Online Shopping Deals -->
-        <a href="/offers" class="group bg-white rounded-2xl border border-slate-200 hover:border-emerald-600 p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+        <a href="/offers?tab=shopping" class="group bg-white rounded-2xl border border-slate-200 hover:border-emerald-600 p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
             <div>
                 <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center text-xl transition mb-4">
                     <i class="fa-solid fa-bag-shopping"></i>
                 </div>
                 <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">Online Shopping Offers</h3>
                 <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                    Direct partner deals &amp; extra savings on Amazon, Flipkart, Myntra, AJIO, Tata CLiQ, Croma &amp; more.
+                    Direct partner stores &amp; extra savings on Amazon, Flipkart, Myntra, AJIO, Tata CLiQ, Croma &amp; more.
                 </p>
             </div>
             <span class="text-xs font-extrabold text-emerald-600 group-hover:translate-x-1 transition inline-flex items-center gap-1">
-                Shop &amp; Save <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                Open Shopping Stores <i class="fa-solid fa-chevron-right text-[10px]"></i>
             </span>
         </a>
 
         <!-- Card 4: Ticket & Travel Booking -->
-        <a href="/offers" class="group bg-white rounded-2xl border border-slate-200 hover:border-sky-600 p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+        <a href="/offers?tab=travel" class="group bg-white rounded-2xl border border-slate-200 hover:border-sky-600 p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
             <div>
                 <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 group-hover:bg-sky-600 group-hover:text-white flex items-center justify-center text-xl transition mb-4">
                     <i class="fa-solid fa-plane-departure"></i>
                 </div>
                 <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">Ticket &amp; Travel Booking</h3>
                 <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                    Compare &amp; book Flights, Trains, Buses, Hotels &amp; Movie tickets via MakeMyTrip, BookMyShow &amp; top partners.
+                    Book Flights, Trains, Buses, Hotels &amp; Movie tickets directly via MakeMyTrip, BookMyShow, RedBus &amp; partners.
                 </p>
             </div>
             <span class="text-xs font-extrabold text-sky-600 group-hover:translate-x-1 transition inline-flex items-center gap-1">
-                Explore Travel Deals <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                Open Ticket &amp; Travel <i class="fa-solid fa-chevron-right text-[10px]"></i>
             </span>
         </a>
     </div>
 </section>
-
-<!-- All BBPS Categories Grid -->
-<section id="bbps-services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-    <div class="text-center max-w-2xl mx-auto mb-10">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-promeBlue">All Bharat Connect (BBPS) Services</h2>
-        <p class="text-sm text-slate-600 mt-2">Click any category below to load its billers instantly in the payment desk above.</p>
-    </div>
-
-    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
-        <?php foreach ($categories as $cat): ?>
-            <button type="button" onclick="selectCategory('<?= $e($cat['id']) ?>')"
-                    class="group bg-white hover:bg-promeBlue border border-slate-200 hover:border-promeBlue rounded-2xl p-4 text-center shadow-sm hover:shadow-lg transition-all duration-200 flex flex-col items-center justify-center gap-3">
-                <div class="w-12 h-12 rounded-xl bg-promeLight group-hover:bg-white/15 text-promeBlue group-hover:text-promeCyan flex items-center justify-center text-xl transition">
-                    <i class="fa-solid <?= $e($cat['icon']) ?>"></i>
-                </div>
-                <span class="text-xs font-bold text-slate-700 group-hover:text-white leading-snug">
-                    <?= $e($cat['name']) ?>
-                </span>
-            </button>
-        <?php endforeach; ?>
-    </div>
-</section>
-
-<!-- Why PayProme & Security Assurance -->
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
-    <div class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-promeBlue flex items-center justify-center text-xl shrink-0">
-                <i class="fa-solid fa-receipt"></i>
-            </div>
-            <div>
-                <h3 class="font-bold text-slate-900">Instant BBPS Receipt</h3>
-                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Every bill payment generates an official Bharat Connect reference ID valid across all government and private boards.</p>
-            </div>
-        </div>
-        <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-xl shrink-0">
-                <i class="fa-solid fa-user-shield"></i>
-            </div>
-            <div>
-                <h3 class="font-bold text-slate-900">Bank-Grade Protection</h3>
-                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Strict CSP headers, CSRF token validation, and TLS 1.3 encryption keep every transaction safe from tampering.</p>
-            </div>
-        </div>
-        <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shrink-0">
-                <i class="fa-solid fa-headset"></i>
-            </div>
-            <div>
-                <h3 class="font-bold text-slate-900">Centralized Dispute Desk</h3>
-                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Failed transaction or delayed bill update? Raise a BBPS complaint directly with automated TAT resolution.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<script>
-const categoriesData = <?= json_encode($categories, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>;
-
-function selectCategory(catId) {
-    const cat = categoriesData.find(c => c.id === catId);
-    if (!cat) return;
-
-    document.getElementById('category-select').value = cat.id;
-    document.getElementById('widget-title').textContent = cat.name + ' Payment';
-    document.getElementById('consumer-label').textContent = cat.label;
-    document.getElementById('consumer-input').placeholder = cat.placeholder;
-    document.getElementById('fetched-bill-box').classList.add('hidden');
-
-    const billerSelect = document.getElementById('biller-select');
-    billerSelect.innerHTML = '';
-    cat.billers.forEach(b => {
-        const opt = document.createElement('option');
-        opt.value = b;
-        opt.textContent = b;
-        billerSelect.appendChild(opt);
-    });
-
-    document.getElementById('bill-desk').scrollIntoView({ behavior: 'smooth' });
-}
-
-document.getElementById('category-select').addEventListener('change', function() {
-    selectCategory(this.value);
-});
-
-document.getElementById('fetch-btn').addEventListener('click', function() {
-    const consumer = document.getElementById('consumer-input').value.trim();
-    if (!consumer) {
-        alert('Please enter your Consumer / Mobile / Account Number first.');
-        return;
-    }
-    document.getElementById('fetched-bill-box').classList.remove('hidden');
-    if (!document.getElementById('amount-input').value) {
-        document.getElementById('amount-input').value = 499;
-    }
-});
-
-document.getElementById('bbps-fetch-form').addEventListener('submit', function(e) {
-    e.preventDefault();
-    alert('API Integration Ready: Connect your BBPS Operating Unit (OU) & Payment Gateway credentials in .env to process live payments.');
-});
-</script>

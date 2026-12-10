@@ -1,6 +1,11 @@
 <?php
 $e = static fn($str): string => htmlspecialchars((string) $str, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 
+$activeTab = strtolower(trim((string) ($_GET['tab'] ?? 'all')));
+if (!in_array($activeTab, ['all', 'coupons', 'shopping', 'travel'], true)) {
+    $activeTab = 'all';
+}
+
 $cleanText = static function ($text): string {
     $decoded = html_entity_decode(strip_tags((string) $text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
     $decoded = str_replace("\xC2\xA0", ' ', $decoded);
@@ -44,6 +49,7 @@ $extractBrandInfo = static function (array $offer) use ($cleanText): array {
         'Agoda'                 => ['agoda.com', ['agoda']],
         'Booking.com'           => ['booking.com', ['booking.com']],
         'RedBus'                => ['redbus.in', ['redbus']],
+        'BookMyShow'            => ['bookmyshow.com', ['bookmyshow']],
         'Nykaa'                 => ['nykaa.com', ['nykaa']],
     ];
 
@@ -99,48 +105,197 @@ $extractDiscountInfo = static function (string $title, string $desc): string {
     }
     return 'SPECIAL SAVINGS';
 };
+
+// Direct Partner Portals for Travel & Shopping (Auto-monetized via Cuelinks JS)
+$travelPartners = [
+    ['name' => 'MakeMyTrip', 'tag' => 'Flights, Hotels & Holidays', 'offer' => 'Up to ₹5,000 Off on Domestic & Int. Flights', 'url' => 'https://www.makemytrip.com/', 'domain' => 'makemytrip.com', 'btn' => 'Book on MakeMyTrip'],
+    ['name' => 'Goibibo', 'tag' => 'Hotels, Flights & Cabs', 'offer' => 'Flat 15% Off on Hotel Bookings + Bank Deals', 'url' => 'https://www.goibibo.com/', 'domain' => 'goibibo.com', 'btn' => 'Book on Goibibo'],
+    ['name' => 'EaseMyTrip', 'tag' => 'Zero Convenience Fee Flights', 'offer' => 'Save up to ₹3,000 on Flight & Bus Tickets', 'url' => 'https://www.easemytrip.com/', 'domain' => 'easemytrip.com', 'btn' => 'Book on EaseMyTrip'],
+    ['name' => 'Cleartrip', 'tag' => 'Flights & Hotel Stays', 'offer' => 'Instant Bank Discounts on Round-Trip Flights', 'url' => 'https://www.cleartrip.com/', 'domain' => 'cleartrip.com', 'btn' => 'Book on Cleartrip'],
+    ['name' => 'RedBus', 'tag' => 'Online Bus Ticket Booking', 'offer' => 'Up to ₹250 Off on AC Sleeper & Volvo Buses', 'url' => 'https://www.redbus.in/', 'domain' => 'redbus.in', 'btn' => 'Book Bus Ticket'],
+    ['name' => 'BookMyShow', 'tag' => 'Movies, Events & Live Shows', 'offer' => 'Buy 1 Get 1 & Bank Offers on Movie Tickets', 'url' => 'https://in.bookmyshow.com/', 'domain' => 'bookmyshow.com', 'btn' => 'Book Movie Tickets'],
+    ['name' => 'Agoda', 'tag' => 'India & Global Hotels', 'offer' => 'Up to 40% Off on Verified Hotel Stays', 'url' => 'https://www.agoda.com/', 'domain' => 'agoda.com', 'btn' => 'Book Hotel on Agoda'],
+    ['name' => 'IRCTC Tourism', 'tag' => 'Train & Tour Packages', 'offer' => 'Official Indian Railways Ticket & Holiday Portal', 'url' => 'https://www.irctc.co.in/', 'domain' => 'irctc.co.in', 'btn' => 'Book Train Ticket'],
+];
+
+$shoppingPartners = [
+    ['name' => 'Amazon.in', 'tag' => 'Mobiles, Electronics & Home', 'offer' => 'Up to 60% Off + Instant Bank Cashback', 'url' => 'https://www.amazon.in/', 'domain' => 'amazon.in', 'btn' => 'Shop on Amazon'],
+    ['name' => 'Flipkart', 'tag' => 'Fashion, Mobiles & Appliances', 'offer' => 'Super Value Days + Extra Exchange Bonus', 'url' => 'https://www.flipkart.com/', 'domain' => 'flipkart.com', 'btn' => 'Shop on Flipkart'],
+    ['name' => 'Myntra', 'tag' => 'Branded Fashion & Footwear', 'offer' => '40%–70% Off on Top Apparel & Lifestyle Brands', 'url' => 'https://www.myntra.com/', 'domain' => 'myntra.com', 'btn' => 'Shop on Myntra'],
+    ['name' => 'AJIO', 'tag' => 'Trendy Styles & Sneakers', 'offer' => 'Flat ₹500 Off on Orders Above ₹2,499', 'url' => 'https://www.ajio.com/', 'domain' => 'ajio.com', 'btn' => 'Shop on AJIO'],
+    ['name' => 'Tata CLiQ', 'tag' => 'Authentic Luxury & Gadgets', 'offer' => 'Extra 10% Instant Discount on Top Brands', 'url' => 'https://www.tatacliq.com/', 'domain' => 'tatacliq.com', 'btn' => 'Shop on Tata CLiQ'],
+    ['name' => 'Croma', 'tag' => 'Laptops, TVs & Home Appliances', 'offer' => 'Up to ₹5,000 Bank Cashback + No-Cost EMI', 'url' => 'https://www.croma.com/', 'domain' => 'croma.com', 'btn' => 'Shop on Croma'],
+    ['name' => 'Nykaa', 'tag' => 'Beauty, Skincare & Wellness', 'offer' => 'Up to 40% Off + Free Gifts on Top Combos', 'url' => 'https://www.nykaa.com/', 'domain' => 'nykaa.com', 'btn' => 'Shop on Nykaa'],
+    ['name' => 'OPPO Store', 'tag' => 'Official 5G Smartphones', 'offer' => 'Up to 15% Bank Discount + Exchange Bonus', 'url' => 'https://www.oppo.com/in/store/', 'domain' => 'oppo.com', 'btn' => 'Shop OPPO Store'],
+];
+
+// Filter live offers based on selected tab
+$filteredOffers = [];
+foreach ($offers as $offer) {
+    $rawCode      = strtoupper(trim((string) ($offer['coupon_code'] ?? '')));
+    $invalidCodes = ['', 'DEAL-ACTIVATED', 'DEAL ACTIVATED', 'NO CODE', 'NO CODE REQUIRED', 'NONE', 'NA', 'N/A'];
+    $hasValidCode = !in_array($rawCode, $invalidCodes, true) && strpos($rawCode, ' ') === false && strlen($rawCode) <= 22;
+
+    $textBlob = strtolower(($offer['title'] ?? '') . ' ' . ($offer['description'] ?? '') . ' ' . ($offer['category'] ?? ''));
+    $isTravelOffer = (bool) preg_match('/flight|hotel|bus|train|makemytrip|goibibo|easemytrip|cleartrip|redbus|agoda|booking|travel|holiday|ticket|movie|bookmyshow/i', $textBlob);
+
+    if ($activeTab === 'coupons' && !$hasValidCode) {
+        continue;
+    }
+    if ($activeTab === 'travel' && !$isTravelOffer) {
+        continue;
+    }
+    if ($activeTab === 'shopping' && $isTravelOffer) {
+        continue;
+    }
+
+    $filteredOffers[] = $offer;
+}
+
+$heroConfig = [
+    'all'      => ['badge' => 'Live Verified Deals & Promo Codes', 'title' => 'Top Shopping Deals, Travel & Discount Coupons', 'sub' => 'Save extra on Shopping, Flights, Buses, Hotels & Movies with verified promo codes updated automatically.'],
+    'coupons'  => ['badge' => '100% Verified Promo Codes', 'title' => 'Exclusive Discount Coupon Codes', 'sub' => 'Copy single-click promo codes and apply at checkout for instant savings on top partner websites.'],
+    'shopping' => ['badge' => 'Top Indian E-Commerce Stores', 'title' => 'Online Shopping Deals & Partner Stores', 'sub' => 'Shop directly from Amazon, Flipkart, Myntra, AJIO, Tata CLiQ, Croma & more with extra partner savings.'],
+    'travel'   => ['badge' => 'Flights • Trains • Buses • Hotels • Movies', 'title' => 'Ticket & Travel Booking Partners', 'sub' => 'Book flight tickets, train/bus seats, hotels & movie tickets directly on India’s top travel platforms.'],
+][$activeTab];
 ?>
 
-<!-- Hero Banner -->
+<!-- Dynamic Hero Banner -->
 <section class="bg-gradient-to-r from-promeDark via-promeBlue to-blue-800 text-white py-12 px-4">
     <div class="max-w-7xl mx-auto text-center">
         <span class="inline-block bg-promeCyan text-promeDark text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
-            Live Verified Deals &amp; Promo Codes
+            <?= $e($heroConfig['badge']) ?>
         </span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold mb-3">Top Shopping Deals &amp; Discount Coupons</h1>
+        <h1 class="text-3xl sm:text-4xl font-extrabold mb-3"><?= $e($heroConfig['title']) ?></h1>
         <p class="text-blue-100 max-w-2xl mx-auto text-sm sm:text-base">
-            Save extra on Flipkart, Myntra, Ajio, Electronics, Fashion &amp; Travel with verified promo codes updated automatically.
+            <?= $e($heroConfig['sub']) ?>
         </p>
+
+        <!-- Category Switcher Tabs -->
+        <div class="mt-7 inline-flex flex-wrap justify-center gap-2 bg-white/10 p-1.5 rounded-2xl border border-white/15">
+            <a href="/offers?tab=all"
+               class="px-4 py-2 rounded-xl text-xs font-extrabold transition <?= $activeTab === 'all' ? 'bg-white text-promeDark shadow-sm' : 'text-white hover:bg-white/10' ?>">
+                <i class="fa-solid fa-layer-group mr-1.5"></i> All Offers
+            </a>
+            <a href="/offers?tab=coupons"
+               class="px-4 py-2 rounded-xl text-xs font-extrabold transition <?= $activeTab === 'coupons' ? 'bg-amber-400 text-slate-950 shadow-sm' : 'text-white hover:bg-white/10' ?>">
+                <i class="fa-solid fa-ticket mr-1.5"></i> Promo Coupons
+            </a>
+            <a href="/offers?tab=shopping"
+               class="px-4 py-2 rounded-xl text-xs font-extrabold transition <?= $activeTab === 'shopping' ? 'bg-emerald-400 text-slate-950 shadow-sm' : 'text-white hover:bg-white/10' ?>">
+                <i class="fa-solid fa-bag-shopping mr-1.5"></i> Online Shopping
+            </a>
+            <a href="/offers?tab=travel"
+               class="px-4 py-2 rounded-xl text-xs font-extrabold transition <?= $activeTab === 'travel' ? 'bg-promeCyan text-promeDark shadow-sm' : 'text-white hover:bg-white/10' ?>">
+                <i class="fa-solid fa-plane-departure mr-1.5"></i> Ticket &amp; Travel
+            </a>
+        </div>
     </div>
 </section>
+
+<!-- Direct Travel & Ticket Booking Portals (Shown on Travel Tab) -->
+<?php if ($activeTab === 'travel'): ?>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+    <div class="flex items-center justify-between mb-5">
+        <h2 class="text-xl font-extrabold text-slate-900">
+            <i class="fa-solid fa-plane-up text-promeBlue mr-2"></i> Official Ticket &amp; Travel Booking Websites
+        </h2>
+        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">Direct Partner Portals</span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <?php foreach ($travelPartners as $tp): ?>
+            <div class="bg-white rounded-2xl border border-slate-300 shadow-sm hover:shadow-md transition p-5 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <img src="https://www.google.com/s2/favicons?domain=<?= urlencode($tp['domain']) ?>&sz=64"
+                             alt="<?= $e($tp['name']) ?>" class="w-8 h-8 rounded-lg border border-slate-200 p-1 bg-white">
+                        <div>
+                            <h3 class="font-extrabold text-slate-950 text-base leading-tight"><?= $e($tp['name']) ?></h3>
+                            <span class="text-[11px] font-semibold text-slate-500"><?= $e($tp['tag']) ?></span>
+                        </div>
+                    </div>
+                    <div class="bg-amber-400 text-slate-950 text-xs font-black px-3 py-1.5 rounded-lg mb-4">
+                        <i class="fa-solid fa-bolt mr-1"></i> <?= $e($tp['offer']) ?>
+                    </div>
+                </div>
+                <a href="<?= $e($tp['url']) ?>" target="_blank" rel="nofollow sponsored noopener"
+                   class="w-full inline-flex items-center justify-center gap-2 bg-promeBlue hover:bg-promeDark text-white text-xs font-extrabold py-2.5 px-4 rounded-xl transition">
+                    <span><?= $e($tp['btn']) ?></span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+            </div>
+        <?php endforeach; ?>
+    </div>
+</section>
+<?php endif; ?>
+
+<!-- Direct Online Shopping Stores (Shown on Shopping Tab) -->
+<?php if ($activeTab === 'shopping'): ?>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+    <div class="flex items-center justify-between mb-5">
+        <h2 class="text-xl font-extrabold text-slate-900">
+            <i class="fa-solid fa-bag-shopping text-promeBlue mr-2"></i> Official Online Shopping Websites
+        </h2>
+        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">Verified Partner Stores</span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <?php foreach ($shoppingPartners as $sp): ?>
+            <div class="bg-white rounded-2xl border border-slate-300 shadow-sm hover:shadow-md transition p-5 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <img src="https://www.google.com/s2/favicons?domain=<?= urlencode($sp['domain']) ?>&sz=64"
+                             alt="<?= $e($sp['name']) ?>" class="w-8 h-8 rounded-lg border border-slate-200 p-1 bg-white">
+                        <div>
+                            <h3 class="font-extrabold text-slate-950 text-base leading-tight"><?= $e($sp['name']) ?></h3>
+                            <span class="text-[11px] font-semibold text-slate-500"><?= $e($sp['tag']) ?></span>
+                        </div>
+                    </div>
+                    <div class="bg-amber-400 text-slate-950 text-xs font-black px-3 py-1.5 rounded-lg mb-4">
+                        <i class="fa-solid fa-bolt mr-1"></i> <?= $e($sp['offer']) ?>
+                    </div>
+                </div>
+                <a href="<?= $e($sp['url']) ?>" target="_blank" rel="nofollow sponsored noopener"
+                   class="w-full inline-flex items-center justify-center gap-2 bg-promeBlue hover:bg-promeDark text-white text-xs font-extrabold py-2.5 px-4 rounded-xl transition">
+                    <span><?= $e($sp['btn']) ?></span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+            </div>
+        <?php endforeach; ?>
+    </div>
+</section>
+<?php endif; ?>
 
 <!-- Live Cuelinks Coupons & Offers Grid -->
 <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
     <div class="flex items-center justify-between mb-6">
         <h2 class="text-xl font-extrabold text-slate-900">
-            <i class="fa-solid fa-tags text-promeBlue mr-2"></i> Latest Brand Coupons &amp; Offers
+            <i class="fa-solid fa-tags text-promeBlue mr-2"></i>
+            <?= $activeTab === 'travel' ? 'Live Travel & Ticket Coupons' : ($activeTab === 'coupons' ? 'Active Promo Codes (Copy & Apply)' : 'Latest Brand Coupons & Deals') ?>
         </h2>
         <span class="text-xs text-slate-600 font-semibold">Auto-updated hourly</span>
     </div>
 
-    <?php if (empty($offers)): ?>
-        <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
-            <i class="fa-solid fa-gift text-4xl text-promeCyan mb-3"></i>
-            <h3 class="text-lg font-bold text-slate-800 mb-1">New Deals Loading Soon!</h3>
-            <p class="text-sm text-slate-500 mb-4">Fresh coupons and brand offers are being synced. Please check back in a little while.</p>
-            <a href="/" class="inline-block bg-promeBlue text-white text-sm font-bold px-6 py-2.5 rounded-xl">
-                Back to Recharge &amp; Bills
+    <?php if (empty($filteredOffers)): ?>
+        <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center">
+            <i class="fa-solid fa-ticket text-3xl text-promeBlue mb-2"></i>
+            <h3 class="text-base font-bold text-slate-800 mb-1">
+                <?= $activeTab === 'travel' ? 'Use Any Official Booking Portal Above for Instant Ticket Deals!' : 'More Live Coupons Syncing Soon!' ?>
+            </h3>
+            <p class="text-xs text-slate-500 mb-4">Click any partner website above or explore all live shopping deals.</p>
+            <a href="/offers?tab=all" class="inline-block bg-promeBlue text-white text-xs font-bold px-5 py-2.5 rounded-xl">
+                View All Live Deals
             </a>
         </div>
     <?php else: ?>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <?php foreach ($offers as $offer):
+            <?php foreach ($filteredOffers as $offer):
                 [$brandName, $logoUrl] = $extractBrandInfo($offer);
                 $offerTitle   = $cleanText($offer['title'] ?? 'Special Discount Offer');
                 $terms        = $cleanText($offer['description'] ?? ($offer['terms'] ?? ''));
                 $discountText = $extractDiscountInfo($offerTitle, $terms);
 
-                // Validate real single-word promo codes (exclude sentences & fake placeholders)
                 $rawCode      = strtoupper(trim((string) ($offer['coupon_code'] ?? '')));
                 $invalidCodes = ['', 'DEAL-ACTIVATED', 'DEAL ACTIVATED', 'NO CODE', 'NO CODE REQUIRED', 'NONE', 'NA', 'N/A'];
                 $isValidCode  = !in_array($rawCode, $invalidCodes, true)
@@ -153,7 +308,6 @@ $extractDiscountInfo = static function (string $title, string $desc): string {
             ?>
                 <div class="bg-white rounded-2xl border border-slate-300 shadow-sm hover:shadow-md transition p-5 flex flex-col justify-between">
                     <div>
-                        <!-- Top Row: Dark Brand Pill + Status -->
                         <div class="flex items-center justify-between gap-2 mb-3">
                             <div class="inline-flex items-center gap-2 bg-slate-900 text-white text-xs font-extrabold px-3 py-1.5 rounded-lg shadow-xs">
                                 <?php if ($logoUrl !== ''): ?>
@@ -177,7 +331,6 @@ $extractDiscountInfo = static function (string $title, string $desc): string {
                             <?php endif; ?>
                         </div>
 
-                        <!-- Dark High-Contrast Discount / Savings Banner -->
                         <div class="mb-3 inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 text-xs font-black px-3 py-1 rounded-md shadow-xs">
                             <i class="fa-solid fa-bolt text-slate-950 text-[11px]"></i>
                             <span>SAVE: <?= $e($discountText) ?></span>
@@ -196,7 +349,6 @@ $extractDiscountInfo = static function (string $title, string $desc): string {
 
                     <div class="pt-3 border-t border-slate-200">
                         <?php if ($couponCode !== ''): ?>
-                            <!-- High-Contrast Dark Coupon Code Box -->
                             <div class="flex items-center justify-between bg-slate-900 border-2 border-dashed border-promeCyan rounded-xl px-3.5 py-2.5 mb-3 shadow-inner">
                                 <div class="flex items-center gap-2">
                                     <span class="text-[10px] font-bold uppercase text-slate-400">Code:</span>
@@ -229,6 +381,6 @@ $extractDiscountInfo = static function (string $title, string $desc): string {
 
     <!-- Affiliate Disclosure -->
     <div class="mt-10 bg-slate-100 border border-slate-200 rounded-xl p-4 text-xs text-slate-600 text-center">
-        <strong>Affiliate Disclosure:</strong> PayProme partners with leading brands via affiliate networks and may earn a small commission when you shop through our links at no extra cost to you.
+        <strong>Affiliate Disclosure:</strong> PayProme partners with leading brands via affiliate networks and may earn a small commission when you shop or book tickets through our links at no extra cost to you.
     </div>
 </section>
