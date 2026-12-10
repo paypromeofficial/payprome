@@ -478,10 +478,208 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
 </section>
 
 <script>
-function selectBbpsService(catKey, serviceName) {
-    const desk = document.getElementById('bill-desk');
+const BBPS_DATA = {
+    mobile_prepaid: {
+        title: 'Mobile Prepaid Recharge',
+        label: 'Mobile Number',
+        placeholder: 'Enter 10-digit Mobile Number',
+        amount: '299',
+        billers: ['Jio Prepaid', 'Airtel Prepaid', 'Vi Prepaid', 'BSNL Prepaid']
+    },
+    mobile_postpaid: {
+        title: 'Mobile Postpaid Bill',
+        label: 'Postpaid Mobile Number',
+        placeholder: 'Enter 10-digit Postpaid Number',
+        amount: '599',
+        billers: ['Jio Postpaid', 'Airtel Postpaid', 'Vi Postpaid', 'BSNL Postpaid']
+    },
+    electricity: {
+        title: 'Electricity Bill Payment',
+        label: 'Consumer Number / K-Number',
+        placeholder: 'Enter 10 or 12-digit Consumer / K-No',
+        amount: '1450',
+        billers: [
+            'JVVNL (Jaipur Vidyut Vitran Nigam)',
+            'JdVVNL (Jodhpur Vidyut Vitran Nigam)',
+            'AVVNL (Ajmer Vidyut Vitran Nigam)',
+            'Tata Power Delhi / Mumbai',
+            'BSES Rajdhani / Yamuna',
+            'Adani Electricity Mumbai',
+            'UPPCL (Uttar Pradesh Power)',
+            'MSEDCL (Mahavitaran)',
+            'PSPCL (Punjab State Power)',
+            'DHBVN / UHBVN (Haryana)'
+        ]
+    },
+    dth: {
+        title: 'DTH Recharge',
+        label: 'Subscriber ID / VC Number',
+        placeholder: 'Enter DTH Subscriber ID',
+        amount: '350',
+        billers: ['Tata Play', 'Airtel Digital TV', 'Dish TV', 'Sun Direct', 'd2h']
+    },
+    fastag: {
+        title: 'FASTag Recharge',
+        label: 'Vehicle Registration Number',
+        placeholder: 'e.g. RJ14AB1234',
+        amount: '500',
+        billers: ['NHAI FASTag', 'ICICI Bank FASTag', 'HDFC Bank FASTag', 'SBI FASTag', 'Axis Bank FASTag', 'IDFC FIRST FASTag']
+    },
+    lpg_gas: {
+        title: 'LPG Gas Cylinder Booking',
+        label: 'Registered Mobile / Consumer ID',
+        placeholder: 'Enter 10-digit Mobile or 17-digit LPG ID',
+        amount: '853',
+        billers: ['Indane Gas (IndianOil)', 'HP Gas', 'Bharat Gas']
+    },
+    piped_gas: {
+        title: 'Piped Gas (PNG) Bill',
+        label: 'BP Number / Customer ID',
+        placeholder: 'Enter BP Number',
+        amount: '780',
+        billers: ['Indraprastha Gas (IGL)', 'Adani Total Gas', 'Mahanagar Gas (MGL)', 'GAIL Gas', 'Rajasthan State Gas']
+    },
+    water: {
+        title: 'Water Bill Payment',
+        label: 'K-Number / Connection ID',
+        placeholder: 'Enter Water Connection ID',
+        amount: '420',
+        billers: ['PHED Rajasthan Water', 'Delhi Jal Board (DJB)', 'MCGM Water', 'BWSSB Bangalore', 'HMWSSB Hyderabad']
+    },
+    broadband: {
+        title: 'Broadband & Wi-Fi Bill',
+        label: 'Account / Landline Number',
+        placeholder: 'Enter Broadband Account ID',
+        amount: '799',
+        billers: ['JioFiber Postpaid', 'Airtel Xstream Fiber', 'BSNL Bharat Fiber', 'ACT Fibernet', 'Excitel Broadband']
+    },
+    landline: {
+        title: 'Landline Postpaid Bill',
+        label: 'Landline Number (with STD Code)',
+        placeholder: 'e.g. 0155222XXXX',
+        amount: '499',
+        billers: ['BSNL Landline', 'Airtel Landline', 'MTNL Delhi / Mumbai']
+    },
+    loan_emi: {
+        title: 'Loan EMI Payment',
+        label: 'Loan Account Number',
+        placeholder: 'Enter Loan Account / Agreement No',
+        amount: '3250',
+        billers: ['Bajaj Finance', 'HDFC Bank Loans', 'ICICI Bank Loans', 'TVS Credit', 'Home Credit', 'Hero FinCorp', 'Mahindra Finance']
+    },
+    credit_card: {
+        title: 'Credit Card Bill Payment',
+        label: 'Credit Card Number (Last 4 or Full)',
+        placeholder: 'Enter Credit Card Number',
+        amount: '4500',
+        billers: ['SBI Card', 'HDFC Bank Credit Card', 'ICICI Bank Credit Card', 'Axis Bank Credit Card', 'Kotak Credit Card']
+    },
+    insurance: {
+        title: 'Insurance Premium Payment',
+        label: 'Policy Number',
+        placeholder: 'Enter Insurance Policy Number',
+        amount: '2800',
+        billers: ['LIC of India', 'HDFC Life Insurance', 'SBI Life Insurance', 'ICICI Prudential Life', 'Star Health Insurance']
+    },
+    cable_tv: {
+        title: 'Cable TV Recharge',
+        label: 'Set-Top Box / VC Number',
+        placeholder: 'Enter VC / Smart Card Number',
+        amount: '260',
+        billers: ['Hathway Digital Cable', 'DEN Networks', 'GTPL Cable', 'Siti Cable']
+    },
+    municipal_tax: {
+        title: 'Municipal & Property Tax',
+        label: 'Property ID / House Number',
+        placeholder: 'Enter Property Tax ID',
+        amount: '1800',
+        billers: ['Rajasthan Urban Property Tax', 'MCD Delhi Property Tax', 'BMC Mumbai Tax', 'BBMP Property Tax']
+    },
+    education: {
+        title: 'Education Fees Payment',
+        label: 'Student Enrollment / Roll Number',
+        placeholder: 'Enter Student ID / Roll No',
+        amount: '5000',
+        billers: ['School / College Fee Portal', 'Coaching Institute Fee', 'University Exam Fee']
+    }
+};
+
+function updateBbpsFormUI(catKey, customTitle = null) {
+    const catSelect     = document.getElementById('category-select');
+    const billerSelect  = document.getElementById('biller-select');
+    const widgetTitle   = document.getElementById('widget-title');
+    const consumerLabel = document.getElementById('consumer-label');
+    const consumerInput = document.getElementById('consumer-input');
+    const amountInput   = document.getElementById('amount-input');
+    const fetchedBox    = document.getElementById('fetched-bill-box');
+
+    // Match category key from dropdown text or value
+    let resolvedKey = catKey;
+    if (!BBPS_DATA[resolvedKey] && catSelect) {
+        const selectedText = (catSelect.options[catSelect.selectedIndex]?.text || '').toLowerCase();
+        if (selectedText.includes('postpaid')) resolvedKey = 'mobile_postpaid';
+        else if (selectedText.includes('electric')) resolvedKey = 'electricity';
+        else if (selectedText.includes('dth')) resolvedKey = 'dth';
+        else if (selectedText.includes('fastag')) resolvedKey = 'fastag';
+        else if (selectedText.includes('piped') || selectedText.includes('png')) resolvedKey = 'piped_gas';
+        else if (selectedText.includes('gas') || selectedText.includes('lpg')) resolvedKey = 'lpg_gas';
+        else if (selectedText.includes('water')) resolvedKey = 'water';
+        else if (selectedText.includes('broadband') || selectedText.includes('wi-fi')) resolvedKey = 'broadband';
+        else if (selectedText.includes('landline')) resolvedKey = 'landline';
+        else if (selectedText.includes('loan') || selectedText.includes('emi')) resolvedKey = 'loan_emi';
+        else if (selectedText.includes('credit')) resolvedKey = 'credit_card';
+        else if (selectedText.includes('insurance')) resolvedKey = 'insurance';
+        else if (selectedText.includes('cable')) resolvedKey = 'cable_tv';
+        else if (selectedText.includes('municipal') || selectedText.includes('tax')) resolvedKey = 'municipal_tax';
+        else if (selectedText.includes('education')) resolvedKey = 'education';
+        else resolvedKey = 'mobile_prepaid';
+    }
+
+    const cfg = BBPS_DATA[resolvedKey] || BBPS_DATA.mobile_prepaid;
+
+    if (widgetTitle) widgetTitle.textContent = customTitle || cfg.title;
+    if (consumerLabel) consumerLabel.textContent = cfg.label;
+    if (consumerInput) {
+        consumerInput.placeholder = cfg.placeholder;
+        consumerInput.value = '';
+    }
+    if (amountInput) amountInput.placeholder = '₹ ' + cfg.amount;
+    if (fetchedBox) fetchedBox.classList.add('hidden');
+
+    if (billerSelect) {
+        billerSelect.innerHTML = '';
+        cfg.billers.forEach((billerName) => {
+            const opt = document.createElement('option');
+            opt.value = billerName;
+            opt.textContent = billerName;
+            billerSelect.appendChild(opt);
+        });
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
     const catSelect = document.getElementById('category-select');
-    const widgetTitle = document.getElementById('widget-title');
+    if (catSelect) {
+        // Ensure all 16 categories exist in dropdown
+        if (catSelect.options.length < Object.keys(BBPS_DATA).length) {
+            catSelect.innerHTML = '';
+            Object.entries(BBPS_DATA).forEach(([key, item]) => {
+                const opt = document.createElement('option');
+                opt.value = key;
+                opt.textContent = item.title.replace(' Payment', '').replace(' Booking', '');
+                catSelect.appendChild(opt);
+            });
+        }
+        catSelect.addEventListener('change', (e) => {
+            updateBbpsFormUI(e.target.value);
+        });
+        updateBbpsFormUI(catSelect.value);
+    }
+});
+
+function selectBbpsService(catKey, serviceName) {
+    const desk          = document.getElementById('bill-desk');
+    const catSelect     = document.getElementById('category-select');
     const consumerInput = document.getElementById('consumer-input');
 
     if (desk) {
@@ -491,17 +689,14 @@ function selectBbpsService(catKey, serviceName) {
     if (catSelect) {
         for (let i = 0; i < catSelect.options.length; i++) {
             const opt = catSelect.options[i];
-            if (opt.value.toLowerCase().includes(catKey) || opt.text.toLowerCase().includes(serviceName.toLowerCase().split(' ')[0])) {
+            if (opt.value === catKey || opt.text.toLowerCase().includes(serviceName.toLowerCase().split(' ')[0])) {
                 catSelect.selectedIndex = i;
-                catSelect.dispatchEvent(new Event('change'));
                 break;
             }
         }
     }
 
-    if (widgetTitle) {
-        widgetTitle.textContent = serviceName;
-    }
+    updateBbpsFormUI(catKey, serviceName);
 
     if (consumerInput) {
         setTimeout(() => consumerInput.focus(), 450);
