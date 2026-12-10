@@ -106,6 +106,68 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
     </div>
 </section>
 
+<style>
+@keyframes scrollLeftToRight {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0%); }
+}
+.brand-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: scrollLeftToRight 32s linear infinite;
+}
+.brand-marquee-wrapper:hover .brand-marquee-track {
+    animation-play-state: paused;
+}
+</style>
+
+
+	
+
+
+<section class="bg-white border-y border-slate-200/80 py-5 overflow-hidden brand-marquee-wrapper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-3 flex items-center justify-between">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-promeCyan animate-pulse"></span>
+            Shop &amp; Save on Top Partner Brands
+        </span>
+        <a href="/offers" class="text-xs font-bold text-promeBlue hover:text-promeDark transition">
+            View All Coupons &amp; Deals <i class="fa-solid fa-arrow-right ml-1"></i>
+        </a>
+    </div>
+
+    <div class="relative w-full overflow-hidden">
+        <div class="brand-marquee-track gap-4 px-2">
+            <?php
+            $partnerBrands = [
+                ['name' => 'Amazon.in', 'url' => 'https://www.amazon.in/', 'icon' => 'fa-brands fa-amazon', 'color' => 'text-amber-600 bg-amber-50 border-amber-200'],
+                ['name' => 'Flipkart', 'url' => 'https://www.flipkart.com/', 'icon' => 'fa-solid fa-bag-shopping', 'color' => 'text-blue-600 bg-blue-50 border-blue-200'],
+                ['name' => 'Myntra', 'url' => 'https://www.myntra.com/', 'icon' => 'fa-solid fa-shirt', 'color' => 'text-pink-600 bg-pink-50 border-pink-200'],
+                ['name' => 'Ajio', 'url' => 'https://www.ajio.com/', 'icon' => 'fa-solid fa-tags', 'color' => 'text-slate-800 bg-slate-100 border-slate-300'],
+                ['name' => 'Nykaa', 'url' => 'https://www.nykaa.com/', 'icon' => 'fa-solid fa-wand-magic-sparkles', 'color' => 'text-rose-600 bg-rose-50 border-rose-200'],
+                ['name' => 'Meesho', 'url' => 'https://www.meesho.com/', 'icon' => 'fa-solid fa-store', 'color' => 'text-purple-600 bg-purple-50 border-purple-200'],
+                ['name' => 'Tata CLiQ', 'url' => 'https://www.tatacliq.com/', 'icon' => 'fa-solid fa-gem', 'color' => 'text-indigo-600 bg-indigo-50 border-indigo-200'],
+                ['name' => 'Croma', 'url' => 'https://www.croma.com/', 'icon' => 'fa-solid fa-laptop', 'color' => 'text-teal-600 bg-teal-50 border-teal-200'],
+                ['name' => 'MakeMyTrip', 'url' => 'https://www.makemytrip.com/', 'icon' => 'fa-solid fa-plane-departure', 'color' => 'text-red-600 bg-red-50 border-red-200'],
+                ['name' => 'BookMyShow', 'url' => 'https://in.bookmyshow.com/', 'icon' => 'fa-solid fa-ticket', 'color' => 'text-rose-700 bg-rose-50 border-rose-200'],
+                ['name' => 'Domino\'s', 'url' => 'https://www.dominos.co.in/', 'icon' => 'fa-solid fa-pizza-slice', 'color' => 'text-sky-600 bg-sky-50 border-sky-200'],
+                ['name' => 'FirstCry', 'url' => 'https://www.firstcry.com/', 'icon' => 'fa-solid fa-baby-carriage', 'color' => 'text-orange-600 bg-orange-50 border-orange-200'],
+            ];
+            // Duplicate array for seamless infinite loop
+            $loopBrands = array_merge($partnerBrands, $partnerBrands);
+            foreach ($loopBrands as $brand):
+            ?>
+                <a href="<?= htmlspecialchars($brand['url'], ENT_QUOTES, 'UTF-8') ?>"
+                   target="_blank"
+                   rel="nofollow sponsored noopener"
+                   class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border <?= $brand['color'] ?> shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition shrink-0">
+                    <i class="<?= $brand['icon'] ?> text-base"></i>
+                    <span class="font-extrabold text-sm tracking-tight"><?= htmlspecialchars($brand['name'], ENT_QUOTES, 'UTF-8') ?></span>
+                </a>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
 <!-- All BBPS Categories Grid -->
 <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
     <div class="text-center max-w-2xl mx-auto mb-10">
@@ -207,3 +269,4 @@ document.getElementById('bbps-fetch-form').addEventListener('submit', function(e
     alert('API Integration Ready: Connect your BBPS Operating Unit (OU) & Payment Gateway credentials in .env to process live payments.');
 });
 </script>
+
