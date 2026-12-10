@@ -1,5 +1,103 @@
 <?php
 $e = static fn($str): string => htmlspecialchars((string) $str, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+
+$cleanText = static function ($text): string {
+    $decoded = html_entity_decode(strip_tags((string) $text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $decoded = str_replace("\xC2\xA0", ' ', $decoded);
+    return trim((string) preg_replace('/\s+/', ' ', $decoded));
+};
+
+$extractBrandInfo = static function (array $offer) use ($cleanText): array {
+    $brandName = '';
+    foreach (['campaign_name', 'campaign', 'merchant_name', 'merchant', 'brand_name', 'store_name'] as $key) {
+        if (!empty($offer[$key]) && is_string($offer[$key])) {
+            $brandName = trim($offer[$key]);
+            break;
+        }
+        if (!empty($offer[$key]['name']) && is_string($offer[$key]['name'])) {
+            $brandName = trim($offer[$key]['name']);
+            break;
+        }
+    }
+
+    $brandMap = [
+        'boAt'                  => ['boat-lifestyle.com', ['boat']],
+        'Sleepwell'             => ['mysleepwell.com', ['sleepwell']],
+        'BigMuscles Nutrition'  => ['bigmusclesnutrition.com', ['bigmuscles']],
+        'mCaffeine'             => ['mcaffeine.com', ['mcaffeine', 'detan soap', 'coffee']],
+        'Mamaearth'             => ['mamaearth.in', ['mamaearth']],
+        'AJIO'                  => ['ajio.com', ['ajio']],
+        'Myntra'                => ['myntra.com', ['myntra']],
+        'Flipkart'              => ['flipkart.com', ['flipkart']],
+        'Amazon'                => ['amazon.in', ['amazon']],
+        'Tata CLiQ'             => ['tatacliq.com', ['tatacliq', 'tata cliq']],
+        'Croma'                 => ['croma.com', ['croma']],
+        'OPPO'                  => ['oppo.com', ['oppo']],
+        'OnePlus'               => ['oneplus.in', ['oneplus']],
+        'Samsung'               => ['samsung.com', ['samsung']],
+        'MakeMyTrip'            => ['makemytrip.com', ['makemytrip']],
+        'Goibibo'               => ['goibibo.com', ['goibibo']],
+        'EaseMyTrip'            => ['easemytrip.com', ['easemytrip']],
+        'Cleartrip'             => ['cleartrip.com', ['cleartrip']],
+        'Agoda'                 => ['agoda.com', ['agoda']],
+        'Booking.com'           => ['booking.com', ['booking.com']],
+        'RedBus'                => ['redbus.in', ['redbus']],
+        'Nykaa'                 => ['nykaa.com', ['nykaa']],
+    ];
+
+    $haystack = $cleanText($brandName . ' ' . ($offer['title'] ?? '') . ' ' . ($offer['description'] ?? ''));
+    $domain = '';
+
+    foreach ($brandMap as $label => [$brandDomain, $keywords]) {
+        foreach ($keywords as $kw) {
+            if (stripos($haystack, $kw) !== false) {
+                if ($brandName === '') {
+                    $brandName = $label;
+                }
+                $domain = $brandDomain;
+                break 2;
+            }
+        }
+    }
+
+    if ($brandName === '') {
+        $brandName = 'Partner Brand';
+    }
+
+    // Check if Cuelinks API provided a direct logo image
+    $logoUrl = '';
+    foreach (['image_url', 'logo_url', 'campaign_logo', 'merchant_logo'] as $imgKey) {
+        if (!empty($offer[$imgKey]) && is_string($offer[$imgKey])) {
+            $logoUrl = trim($offer[$imgKey]);
+            break;
+        }
+    }
+    if ($logoUrl === '' && !empty($offer['campaign']['logo']) && is_string($offer['campaign']['logo'])) {
+        $logoUrl = trim($offer['campaign']['logo']);
+    }
+    if ($logoUrl === '' && $domain !== '') {
+        $logoUrl = 'https://www.google.com/s2/favicons?domain=' . urlencode($domain) . '&sz=64';
+    }
+
+    return [$brandName, $logoUrl];
+};
+
+$extractDiscountInfo = static function (string $title, string $desc): string {
+    $combined = $title . ' ' . $desc;
+    if (preg_match('/((?:up\s*to|flat|extra)?\s*(?:₹|rs\.?)\s*[\d,]+\s*off)/i', $combined, $m)) {
+        return strtoupper(trim($m[1]));
+    }
+    if (preg_match('/((?:up\s*to|flat|extra)?\s*\d+\s*%\s*off)/i', $combined, $m)) {
+        return strtoupper(trim($m[1]));
+    }
+    if (preg_match('/(buy\s*\d+\s*get\s*\d+(?:\s*(?:free|complimentary))?)/i', $combined, $m)) {
+        return strtoupper(trim($m[1]));
+    }
+    if (preg_match('/((?:starting\s*(?:at|from)|from\s*only)\s*(?:₹|rs\.?)\s*[\d,]+)/i', $combined, $m)) {
+        return strtoupper(trim($m[1]));
+    }
+    return 'SPECIAL SAVINGS';
+};
 ?>
 
 <!-- Hero Banner -->
@@ -36,19 +134,33 @@ $e = static fn($str): string => htmlspecialchars((string) $str, ENT_QUOTES | ENT
     <?php else: ?>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <?php foreach ($offers as $offer):
-                $campaignName = $offer['campaign_name'] ?? ($offer['campaign']['name'] ?? 'Partner Brand');
-                $offerTitle   = $offer['title'] ?? 'Special Discount Offer';
-                $couponCode   = trim((string) ($offer['coupon_code'] ?? ''));
+                [$brandName, $logoUrl] = $extractBrandInfo($offer);
+                $offerTitle   = $cleanText($offer['title'] ?? 'Special Discount Offer');
+                $terms        = $cleanText($offer['description'] ?? ($offer['terms'] ?? ''));
+                $discountText = $extractDiscountInfo($offerTitle, $terms);
+
+                $rawCode      = strtoupper(trim((string) ($offer['coupon_code'] ?? '')));
+                $invalidCodes = ['', 'DEAL-ACTIVATED', 'DEAL ACTIVATED', 'NO CODE', 'NO CODE REQUIRED', 'NONE', 'NA', 'N/A'];
+                $couponCode   = in_array($rawCode, $invalidCodes, true) ? '' : $rawCode;
+
                 $offerUrl     = $offer['affiliate_url'] ?? ($offer['url'] ?? '#');
                 $endDate      = $offer['end_date'] ?? '';
-                $terms        = $offer['description'] ?? ($offer['terms'] ?? '');
             ?>
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition p-5 flex flex-col justify-between">
                     <div>
+                        <!-- Top Row: Brand Logo + Brand Name + Status -->
                         <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="bg-promeLight text-promeBlue text-xs font-extrabold px-3 py-1 rounded-lg">
-                                <?= $e($campaignName) ?>
-                            </span>
+                            <div class="inline-flex items-center gap-2 bg-promeLight text-promeBlue text-xs font-extrabold px-2.5 py-1.5 rounded-lg border border-blue-100">
+                                <?php if ($logoUrl !== ''): ?>
+                                    <img src="<?= $e($logoUrl) ?>" alt="<?= $e($brandName) ?>"
+                                         class="w-4 h-4 rounded-sm object-contain bg-white"
+                                         onerror="this.style.display='none'">
+                                <?php else: ?>
+                                    <i class="fa-solid fa-store text-xs"></i>
+                                <?php endif; ?>
+                                <span><?= $e($brandName) ?></span>
+                            </div>
+
                             <?php if ($couponCode !== ''): ?>
                                 <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold px-2 py-0.5 rounded">
                                     COUPON CODE
@@ -60,13 +172,19 @@ $e = static fn($str): string => htmlspecialchars((string) $str, ENT_QUOTES | ENT
                             <?php endif; ?>
                         </div>
 
+                        <!-- Highlighted Discount / Savings Banner -->
+                        <div class="mb-2.5 inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-900 text-xs font-extrabold px-2.5 py-1 rounded-md">
+                            <i class="fa-solid fa-percent text-amber-600 text-[11px]"></i>
+                            <span>Save: <?= $e($discountText) ?></span>
+                        </div>
+
                         <h3 class="font-bold text-slate-900 text-base leading-snug mb-2">
                             <?= $e($offerTitle) ?>
                         </h3>
 
                         <?php if ($terms !== ''): ?>
                             <p class="text-xs text-slate-500 line-clamp-2 mb-4">
-                                <?= $e(strip_tags((string) $terms)) ?>
+                                <?= $e($terms) ?>
                             </p>
                         <?php endif; ?>
                     </div>
