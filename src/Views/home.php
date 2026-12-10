@@ -10,26 +10,47 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
             <!-- Left Pitch -->
             <div class="lg:col-span-5 space-y-5">
                 <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-promeCyan text-xs font-bold">
-                    <i class="fa-solid fa-bolt"></i> One Platform • 22,000+ Billers Across India
+                    <i class="fa-solid fa-sparkles"></i> Bills &amp; Recharge • Shopping • Travel • Coupons
                 </span>
                 <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
-                    Pay Every Utility Bill & Recharge in <span class="text-promeCyan">Seconds.</span>
+                    Bills, Recharge, Shopping &amp; Travel — <span class="text-promeCyan">All in One Place.</span>
                 </h1>
                 <p class="text-blue-100 text-sm sm:text-base leading-relaxed">
-                    Instant bill fetch, real-time Bharat Connect (BBPS) payment confirmation, and instant digital receipts for Electricity, Mobile, FASTag, Gas, Loan EMI, and more.
+                    Pay Electricity, Mobile, FASTag &amp; Loan EMI via Bharat Connect (BBPS), grab verified shopping coupons, and book flights, buses, hotels &amp; movies with extra savings.
                 </p>
+
+                <!-- 4 Core Services Quick Pills -->
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <a href="#bbps-services" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl px-3.5 py-2.5 transition">
+                        <i class="fa-solid fa-bolt text-promeCyan text-sm"></i>
+                        <span class="text-xs font-bold text-white">Recharge &amp; Bills</span>
+                    </a>
+                    <a href="/offers" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl px-3.5 py-2.5 transition">
+                        <i class="fa-solid fa-tags text-amber-300 text-sm"></i>
+                        <span class="text-xs font-bold text-white">Coupons &amp; Deals</span>
+                    </a>
+                    <a href="#travel-shopping-hub" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl px-3.5 py-2.5 transition">
+                        <i class="fa-solid fa-bag-shopping text-emerald-300 text-sm"></i>
+                        <span class="text-xs font-bold text-white">Online Shopping</span>
+                    </a>
+                    <a href="#travel-shopping-hub" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl px-3.5 py-2.5 transition">
+                        <i class="fa-solid fa-plane-departure text-sky-300 text-sm"></i>
+                        <span class="text-xs font-bold text-white">Ticket &amp; Travel</span>
+                    </a>
+                </div>
+
                 <div class="grid grid-cols-3 gap-4 pt-3 border-t border-white/15 text-center sm:text-left">
                     <div>
-                        <div class="text-xl font-extrabold text-promeCyan">25+</div>
-                        <div class="text-xs text-blue-200">BBPS Categories</div>
+                        <div class="text-xl font-extrabold text-promeCyan">22,000+</div>
+                        <div class="text-xs text-blue-200">BBPS Billers</div>
                     </div>
                     <div>
-                        <div class="text-xl font-extrabold text-promeCyan">Instant</div>
-                        <div class="text-xs text-blue-200">B-Connect Receipt</div>
+                        <div class="text-xl font-extrabold text-promeCyan">500+</div>
+                        <div class="text-xs text-blue-200">Shopping &amp; Travel Brands</div>
                     </div>
                     <div>
                         <div class="text-xl font-extrabold text-promeCyan">100%</div>
-                        <div class="text-xs text-blue-200">Secure UPI / Cards</div>
+                        <div class="text-xs text-blue-200">Verified Deals &amp; UPI</div>
                     </div>
                 </div>
             </div>
@@ -121,15 +142,12 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
 }
 </style>
 
-
-	
-
-
+<!-- Partner Brand Marquee -->
 <section class="bg-white border-y border-slate-200/80 py-5 overflow-hidden brand-marquee-wrapper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-3 flex items-center justify-between">
         <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-promeCyan animate-pulse"></span>
-            Shop &amp; Save on Top Partner Brands
+            Shop, Book Tickets &amp; Save on Top Partner Brands
         </span>
         <a href="/offers" class="text-xs font-bold text-promeBlue hover:text-promeDark transition">
             View All Coupons &amp; Deals <i class="fa-solid fa-arrow-right ml-1"></i>
@@ -153,7 +171,6 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
                 ['name' => 'Domino\'s', 'url' => 'https://www.dominos.co.in/', 'icon' => 'fa-solid fa-pizza-slice', 'color' => 'text-sky-600 bg-sky-50 border-sky-200'],
                 ['name' => 'FirstCry', 'url' => 'https://www.firstcry.com/', 'icon' => 'fa-solid fa-baby-carriage', 'color' => 'text-orange-600 bg-orange-50 border-orange-200'],
             ];
-            // Duplicate array for seamless infinite loop
             $loopBrands = array_merge($partnerBrands, $partnerBrands);
             foreach ($loopBrands as $brand):
             ?>
@@ -168,8 +185,88 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
         </div>
     </div>
 </section>
+
+<!-- 4-Pillar Super App Hub: Recharge, Coupons, Online Shopping & Ticket Booking -->
+<section id="travel-shopping-hub" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-4">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-7 gap-2">
+        <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-promeBlue">Explore PayProme Ecosystem</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Everything You Need in One Portal</h2>
+        </div>
+        <a href="/offers" class="inline-flex items-center gap-1.5 text-sm font-extrabold text-promeBlue hover:text-promeDark">
+            Browse All Live Offers <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Card 1: Recharge & Bills -->
+        <a href="#bill-desk" class="group bg-white rounded-2xl border border-slate-200 hover:border-promeBlue p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+            <div>
+                <div class="w-12 h-12 rounded-2xl bg-blue-50 text-promeBlue group-hover:bg-promeBlue group-hover:text-white flex items-center justify-center text-xl transition mb-4">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">Recharge &amp; Utility Bills</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                    Instant Mobile, DTH, Electricity, Water, Gas, FASTag &amp; Loan EMI payments powered by Bharat Connect (BBPS).
+                </p>
+            </div>
+            <span class="text-xs font-extrabold text-promeBlue group-hover:translate-x-1 transition inline-flex items-center gap-1">
+                Pay Bills Now <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </span>
+        </a>
+
+        <!-- Card 2: Coupons & Promo Codes -->
+        <a href="/offers" class="group bg-white rounded-2xl border border-slate-200 hover:border-amber-500 p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+            <div>
+                <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 group-hover:bg-amber-500 group-hover:text-white flex items-center justify-center text-xl transition mb-4">
+                    <i class="fa-solid fa-ticket"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">Verified Promo Coupons</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                    Copy exclusive discount codes for Electronics, Fashion, Wellness &amp; Home essentials updated hourly.
+                </p>
+            </div>
+            <span class="text-xs font-extrabold text-amber-600 group-hover:translate-x-1 transition inline-flex items-center gap-1">
+                Get Coupon Codes <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </span>
+        </a>
+
+        <!-- Card 3: Online Shopping Deals -->
+        <a href="/offers" class="group bg-white rounded-2xl border border-slate-200 hover:border-emerald-600 p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+            <div>
+                <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center text-xl transition mb-4">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">Online Shopping Offers</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                    Direct partner deals &amp; extra savings on Amazon, Flipkart, Myntra, AJIO, Tata CLiQ, Croma &amp; more.
+                </p>
+            </div>
+            <span class="text-xs font-extrabold text-emerald-600 group-hover:translate-x-1 transition inline-flex items-center gap-1">
+                Shop &amp; Save <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </span>
+        </a>
+
+        <!-- Card 4: Ticket & Travel Booking -->
+        <a href="/offers" class="group bg-white rounded-2xl border border-slate-200 hover:border-sky-600 p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+            <div>
+                <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 group-hover:bg-sky-600 group-hover:text-white flex items-center justify-center text-xl transition mb-4">
+                    <i class="fa-solid fa-plane-departure"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">Ticket &amp; Travel Booking</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                    Compare &amp; book Flights, Trains, Buses, Hotels &amp; Movie tickets via MakeMyTrip, BookMyShow &amp; top partners.
+                </p>
+            </div>
+            <span class="text-xs font-extrabold text-sky-600 group-hover:translate-x-1 transition inline-flex items-center gap-1">
+                Explore Travel Deals <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </span>
+        </a>
+    </div>
+</section>
+
 <!-- All BBPS Categories Grid -->
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+<section id="bbps-services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
     <div class="text-center max-w-2xl mx-auto mb-10">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-promeBlue">All Bharat Connect (BBPS) Services</h2>
         <p class="text-sm text-slate-600 mt-2">Click any category below to load its billers instantly in the payment desk above.</p>
@@ -269,4 +366,3 @@ document.getElementById('bbps-fetch-form').addEventListener('submit', function(e
     alert('API Integration Ready: Connect your BBPS Operating Unit (OU) & Payment Gateway credentials in .env to process live payments.');
 });
 </script>
-
