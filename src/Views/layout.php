@@ -60,12 +60,9 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
             <nav class="hidden md:flex items-center gap-8 font-semibold text-sm text-slate-700">
                 <a href="/" class="hover:text-promeBlue transition">Recharge & Bills</a>
                 <a href="/about" class="hover:text-promeBlue transition">About Us</a>
-				<a href="/offers" class="hover:text-promeBlue transition flex items-center gap-1">
-    Offers &amp; Coupons <span class="bg-promeCyan text-promeDark text-[10px] font-extrabold px-1.5 py-0.5 rounded">NEW</span>
-</a>
+                <a href="/offers" class="hover:text-promeBlue transition">Offers &amp; Coupons</a>
                 <a href="/refund-policy" class="hover:text-promeBlue transition">Refund Policy</a>
                 <a href="/contact" class="hover:text-promeBlue transition">Contact & Support</a>
-				
             </nav>
 
             <div class="flex items-center gap-3">

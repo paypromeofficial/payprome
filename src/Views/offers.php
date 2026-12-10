@@ -10,38 +10,8 @@ $e = static fn($str): string => htmlspecialchars((string) $str, ENT_QUOTES | ENT
         </span>
         <h1 class="text-3xl sm:text-4xl font-extrabold mb-3">Top Shopping Deals &amp; Discount Coupons</h1>
         <p class="text-blue-100 max-w-2xl mx-auto text-sm sm:text-base">
-            Save extra on Amazon, Flipkart, Myntra, Ajio, Electronics, Fashion &amp; Travel with verified promo codes updated automatically.
+            Save extra on Flipkart, Myntra, Ajio, Electronics, Fashion &amp; Travel with verified promo codes updated automatically.
         </p>
-    </div>
-</section>
-
-<!-- Direct Amazon Featured Section (100% Direct Commission via payprome-21) -->
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl shrink-0">
-                <i class="fa-brands fa-amazon"></i>
-            </div>
-            <div>
-                <div class="flex items-center gap-2 mb-1">
-                    <h2 class="text-lg font-extrabold text-slate-900">Amazon.in Today's Blockbuster Deals</h2>
-                    <span class="bg-emerald-100 text-emerald-700 text-[11px] font-bold px-2 py-0.5 rounded">Up to 70% OFF</span>
-                </div>
-                <p class="text-sm text-slate-600">
-                    Explore lightning deals on smartphones, laptops, home appliances, and daily essentials directly on Amazon India.
-                </p>
-            </div>
-        </div>
-        <div class="flex flex-wrap gap-3 shrink-0">
-            <a href="https://www.amazon.in/deals?tag=<?= $e($amazonTag) ?>" target="_blank" rel="nofollow sponsored noopener"
-               class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm px-5 py-2.5 rounded-xl transition shadow-sm">
-                Shop Today's Deals <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-xs"></i>
-            </a>
-            <a href="https://www.amazon.in/gp/bestsellers?tag=<?= $e($amazonTag) ?>" target="_blank" rel="nofollow sponsored noopener"
-               class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm px-4 py-2.5 rounded-xl transition">
-                Bestsellers
-            </a>
-        </div>
     </div>
 </section>
 
@@ -58,10 +28,9 @@ $e = static fn($str): string => htmlspecialchars((string) $str, ENT_QUOTES | ENT
         <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
             <i class="fa-solid fa-gift text-4xl text-promeCyan mb-3"></i>
             <h3 class="text-lg font-bold text-slate-800 mb-1">New Deals Loading Soon!</h3>
-            <p class="text-sm text-slate-500 mb-4">Explore top shopping offers across Amazon, Flipkart &amp; leading Indian brands.</p>
-            <a href="https://www.amazon.in/?tag=<?= $e($amazonTag) ?>" target="_blank" rel="nofollow sponsored noopener"
-               class="inline-block bg-promeBlue text-white text-sm font-bold px-6 py-2.5 rounded-xl">
-                Explore Amazon Store
+            <p class="text-sm text-slate-500 mb-4">Fresh coupons and brand offers are being synced. Please check back in a little while.</p>
+            <a href="/" class="inline-block bg-promeBlue text-white text-sm font-bold px-6 py-2.5 rounded-xl">
+                Back to Recharge &amp; Bills
             </a>
         </div>
     <?php else: ?>
@@ -131,8 +100,8 @@ $e = static fn($str): string => htmlspecialchars((string) $str, ENT_QUOTES | ENT
         </div>
     <?php endif; ?>
 
-    <!-- Mandatory Amazon & Affiliate Disclosure -->
+    <!-- Affiliate Disclosure -->
     <div class="mt-10 bg-slate-100 border border-slate-200 rounded-xl p-4 text-xs text-slate-600 text-center">
-        <strong>Affiliate Disclosure:</strong> As an Amazon Associate, PayProme earns from qualifying purchases. We also partner with leading brands via affiliate networks and may earn a small commission when you shop through our links at no extra cost to you.
+        <strong>Affiliate Disclosure:</strong> PayProme partners with leading brands via affiliate networks and may earn a small commission when you shop through our links at no extra cost to you.
     </div>
 </section>

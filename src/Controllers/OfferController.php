@@ -16,7 +16,6 @@ final class OfferController
         $html = $this->render('offers', [
             'title' => 'Best Coupons, Promo Codes & Shopping Deals — PayProme',
             'offers' => $offers,
-            'amazonTag' => 'payprome-21',
         ]);
 
         return new Response(200, ['Content-Type' => 'text/html; charset=UTF-8'], $html);
