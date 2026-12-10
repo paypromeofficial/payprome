@@ -416,3 +416,95 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
         </a>
     </div>
 </section>
+
+<!-- Complete BBPS Services Grid Section (Linked to #bbps-services) -->
+<section id="bbps-services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
+        <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-promeBlue bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+                <i class="fa-solid fa-shield-halved"></i> Bharat Connect (BBPS) Official Categories
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Recharge &amp; Utility Bill Payments</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Click any service below to auto-select it in the instant BBPS desk above.</p>
+        </div>
+        <a href="#bill-desk" class="inline-flex items-center gap-2 bg-promeCyan hover:bg-cyan-500 text-promeDark text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-xs transition self-start sm:self-auto">
+            <i class="fa-solid fa-bolt"></i> Go to Quick Pay Desk
+        </a>
+    </div>
+
+    <?php
+    $bbpsServiceCards = [
+        ['name' => 'Mobile Prepaid',      'cat' => 'mobile_prepaid',  'desc' => 'Jio, Airtel, Vi, BSNL Plans',       'icon' => 'fa-solid fa-mobile-screen-button', 'color' => 'bg-blue-50 text-blue-600 border-blue-200'],
+        ['name' => 'Mobile Postpaid',     'cat' => 'mobile_postpaid', 'desc' => 'Instant Postpaid Bill Fetch',       'icon' => 'fa-solid fa-sim-card',             'color' => 'bg-indigo-50 text-indigo-600 border-indigo-200'],
+        ['name' => 'Electricity Bill',    'cat' => 'electricity',     'desc' => 'All State Discoms & Boards',        'icon' => 'fa-solid fa-lightbulb',            'color' => 'bg-amber-50 text-amber-600 border-amber-200'],
+        ['name' => 'DTH Recharge',        'cat' => 'dth',             'desc' => 'Tata Play, Airtel, Dish, Sun',      'icon' => 'fa-solid fa-satellite-dish',       'color' => 'bg-purple-50 text-purple-600 border-purple-200'],
+        ['name' => 'FASTag Recharge',     'cat' => 'fastag',          'desc' => 'NHAI, ICICI, HDFC, SBI, Axis',      'icon' => 'fa-solid fa-car-side',             'color' => 'bg-emerald-50 text-emerald-600 border-emerald-200'],
+        ['name' => 'LPG Gas Cylinder',    'cat' => 'lpg_gas',         'desc' => 'Indane, HP Gas, Bharat Gas',        'icon' => 'fa-solid fa-fire-flame-simple',    'color' => 'bg-rose-50 text-rose-600 border-rose-200'],
+        ['name' => 'Piped Gas (PNG)',     'cat' => 'piped_gas',       'desc' => 'IGL, MGL, Adani, GAIL Gas',         'icon' => 'fa-solid fa-burn',                 'color' => 'bg-orange-50 text-orange-600 border-orange-200'],
+        ['name' => 'Water Bill',          'cat' => 'water',           'desc' => 'Municipal & Jal Board Bills',       'icon' => 'fa-solid fa-droplet',              'color' => 'bg-cyan-50 text-cyan-600 border-cyan-200'],
+        ['name' => 'Broadband & Wi-Fi',   'cat' => 'broadband',       'desc' => 'JioFiber, Airtel Xstream, BSNL',    'icon' => 'fa-solid fa-wifi',                 'color' => 'bg-sky-50 text-sky-600 border-sky-200'],
+        ['name' => 'Landline Postpaid',   'cat' => 'landline',        'desc' => 'BSNL, Airtel, MTNL Landline',       'icon' => 'fa-solid fa-phone-volume',         'color' => 'bg-teal-50 text-teal-600 border-teal-200'],
+        ['name' => 'Loan EMI Payment',    'cat' => 'loan_emi',        'desc' => 'Bajaj, HDFC, TVS, Home Credit',     'icon' => 'fa-solid fa-hand-holding-dollar',  'color' => 'bg-lime-50 text-lime-700 border-lime-200'],
+        ['name' => 'Credit Card Bill',    'cat' => 'credit_card',     'desc' => 'SBI, HDFC, ICICI, Axis Cards',      'icon' => 'fa-solid fa-credit-card',          'color' => 'bg-violet-50 text-violet-600 border-violet-200'],
+        ['name' => 'Insurance Premium',   'cat' => 'insurance',       'desc' => 'LIC, HDFC Life, SBI Life, Health',  'icon' => 'fa-solid fa-umbrella',             'color' => 'bg-fuchsia-50 text-fuchsia-600 border-fuchsia-200'],
+        ['name' => 'Cable TV',            'cat' => 'cable_tv',        'desc' => 'Hathway, DEN, GTPL & Local',        'icon' => 'fa-solid fa-tv',                   'color' => 'bg-pink-50 text-pink-600 border-pink-200'],
+        ['name' => 'Municipal Tax',       'cat' => 'municipal_tax',   'desc' => 'Property & House Tax Payment',      'icon' => 'fa-solid fa-building-columns',     'color' => 'bg-slate-100 text-slate-700 border-slate-300'],
+        ['name' => 'Education Fees',      'cat' => 'education',       'desc' => 'School, College & Coaching Fees',   'icon' => 'fa-solid fa-graduation-cap',       'color' => 'bg-blue-50 text-promeBlue border-blue-200'],
+    ];
+    ?>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-4">
+        <?php foreach ($bbpsServiceCards as $svc): ?>
+            <button type="button"
+                    onclick="selectBbpsService('<?= $e($svc['cat']) ?>', '<?= $e($svc['name']) ?>')"
+                    class="group text-left bg-white hover:bg-blue-50/40 rounded-2xl border border-slate-200 hover:border-promeBlue p-4 sm:p-5 shadow-2xs hover:shadow-md transition flex items-start gap-3.5 cursor-pointer">
+                <div class="w-11 h-11 rounded-xl border <?= $svc['color'] ?> flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition">
+                    <i class="<?= $svc['icon'] ?>"></i>
+                </div>
+                <div class="min-w-0">
+                    <h3 class="font-extrabold text-slate-900 group-hover:text-promeBlue text-sm leading-snug truncate">
+                        <?= $e($svc['name']) ?>
+                    </h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-1">
+                        <?= $e($svc['desc']) ?>
+                    </p>
+                    <span class="inline-flex items-center gap-1 text-[11px] font-bold text-promeBlue mt-2">
+                        Pay Now <i class="fa-solid fa-arrow-right text-[9px] group-hover:translate-x-0.5 transition"></i>
+                    </span>
+                </div>
+            </button>
+        <?php endforeach; ?>
+    </div>
+</section>
+
+<script>
+function selectBbpsService(catKey, serviceName) {
+    const desk = document.getElementById('bill-desk');
+    const catSelect = document.getElementById('category-select');
+    const widgetTitle = document.getElementById('widget-title');
+    const consumerInput = document.getElementById('consumer-input');
+
+    if (desk) {
+        desk.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    if (catSelect) {
+        for (let i = 0; i < catSelect.options.length; i++) {
+            const opt = catSelect.options[i];
+            if (opt.value.toLowerCase().includes(catKey) || opt.text.toLowerCase().includes(serviceName.toLowerCase().split(' ')[0])) {
+                catSelect.selectedIndex = i;
+                catSelect.dispatchEvent(new Event('change'));
+                break;
+            }
+        }
+    }
+
+    if (widgetTitle) {
+        widgetTitle.textContent = serviceName;
+    }
+
+    if (consumerInput) {
+        setTimeout(() => consumerInput.focus(), 450);
+    }
+}
+</script>
