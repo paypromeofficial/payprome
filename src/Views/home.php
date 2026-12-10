@@ -158,15 +158,17 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
         <div class="brand-marquee-track gap-4 px-2">
             <?php
             $partnerBrands = [
-                ['name' => 'Amazon.in', 'url' => 'https://www.amazon.in/', 'icon' => 'fa-brands fa-amazon', 'color' => 'text-amber-600 bg-amber-50 border-amber-200'],
-                ['name' => 'Flipkart', 'url' => 'https://www.flipkart.com/', 'icon' => 'fa-solid fa-bag-shopping', 'color' => 'text-blue-600 bg-blue-50 border-blue-200'],
-                ['name' => 'Myntra', 'url' => 'https://www.myntra.com/', 'icon' => 'fa-solid fa-shirt', 'color' => 'text-pink-600 bg-pink-50 border-pink-200'],
-                ['name' => 'Ajio', 'url' => 'https://www.ajio.com/', 'icon' => 'fa-solid fa-tags', 'color' => 'text-slate-800 bg-slate-100 border-slate-300'],
-                ['name' => 'Nykaa', 'url' => 'https://www.nykaa.com/', 'icon' => 'fa-solid fa-wand-magic-sparkles', 'color' => 'text-rose-600 bg-rose-50 border-rose-200'],
+                ['name' => 'Amazon.in', 'url' => 'https://www.amazon.in/?tag=payprome-21', 'icon' => 'fa-brands fa-amazon', 'color' => 'text-amber-600 bg-amber-50 border-amber-200'],
+                ['name' => 'Flipkart', 'url' => 'https://fktr.in/ExLdiXu', 'icon' => 'fa-solid fa-bag-shopping', 'color' => 'text-blue-600 bg-blue-50 border-blue-200'],
+                ['name' => 'Myntra', 'url' => 'https://myntr.it/J0aX5Mi', 'icon' => 'fa-solid fa-shirt', 'color' => 'text-pink-600 bg-pink-50 border-pink-200'],
+                ['name' => 'Ajio', 'url' => 'https://ajiio.in/aKWxj0y', 'icon' => 'fa-solid fa-tags', 'color' => 'text-slate-800 bg-slate-100 border-slate-300'],
+                ['name' => 'Nykaa', 'url' => 'https://bitli.in/y6eScUr', 'icon' => 'fa-solid fa-wand-magic-sparkles', 'color' => 'text-rose-600 bg-rose-50 border-rose-200'],
                 ['name' => 'Meesho', 'url' => 'https://www.meesho.com/', 'icon' => 'fa-solid fa-store', 'color' => 'text-purple-600 bg-purple-50 border-purple-200'],
-                ['name' => 'Tata CLiQ', 'url' => 'https://www.tatacliq.com/', 'icon' => 'fa-solid fa-gem', 'color' => 'text-indigo-600 bg-indigo-50 border-indigo-200'],
-                ['name' => 'Croma', 'url' => 'https://www.croma.com/', 'icon' => 'fa-solid fa-laptop', 'color' => 'text-teal-600 bg-teal-50 border-teal-200'],
-                ['name' => 'MakeMyTrip', 'url' => 'https://www.makemytrip.com/', 'icon' => 'fa-solid fa-plane-departure', 'color' => 'text-red-600 bg-red-50 border-red-200'],
+                ['name' => 'Tata CLiQ', 'url' => 'https://bitli.in/Ux6aV5r', 'icon' => 'fa-solid fa-gem', 'color' => 'text-indigo-600 bg-indigo-50 border-indigo-200'],
+                ['name' => 'Croma', 'url' => 'https://bitli.in/MLuz3f3', 'icon' => 'fa-solid fa-laptop', 'color' => 'text-teal-600 bg-teal-50 border-teal-200'],
+                ['name' => 'MakeMyTrip', 'url' => 'https://bitli.in/2xXETWV', 'icon' => 'fa-solid fa-plane-departure', 'color' => 'text-red-600 bg-red-50 border-red-200'],
+                ['name' => 'Goibibo', 'url' => 'https://www.goibibo.com/', 'icon' => 'fa-solid fa-hotel', 'color' => 'text-orange-600 bg-orange-50 border-orange-200'],
+                ['name' => 'EaseMyTrip', 'url' => 'https://www.easemytrip.com/', 'icon' => 'fa-solid fa-plane', 'color' => 'text-sky-700 bg-sky-50 border-sky-200'],
                 ['name' => 'BookMyShow', 'url' => 'https://in.bookmyshow.com/', 'icon' => 'fa-solid fa-ticket', 'color' => 'text-rose-700 bg-rose-50 border-rose-200'],
                 ['name' => 'Domino\'s', 'url' => 'https://www.dominos.co.in/', 'icon' => 'fa-solid fa-pizza-slice', 'color' => 'text-sky-600 bg-sky-50 border-sky-200'],
                 ['name' => 'FirstCry', 'url' => 'https://www.firstcry.com/', 'icon' => 'fa-solid fa-baby-carriage', 'color' => 'text-orange-600 bg-orange-50 border-orange-200'],
@@ -180,6 +182,156 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
                    class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border <?= $brand['color'] ?> shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition shrink-0">
                     <i class="<?= $brand['icon'] ?> text-base"></i>
                     <span class="font-extrabold text-sm tracking-tight"><?= htmlspecialchars($brand['name'], ENT_QUOTES, 'UTF-8') ?></span>
+                </a>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
+<!-- Trending Flash Deals Carousel (Left-to-Right Auto-Scroll + Permanent Affiliate Links) -->
+<section class="bg-slate-50 border-b border-slate-200/80 py-8 overflow-hidden brand-marquee-wrapper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-rose-600 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full">
+                <i class="fa-solid fa-fire"></i> Today's Mega Deals &amp; Flash Offers
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Top Brand Discounts — Shop &amp; Save Extra</h2>
+        </div>
+        <a href="/offers" class="inline-flex items-center gap-2 bg-promeBlue hover:bg-promeDark text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-sm transition self-start sm:self-auto">
+            <span>View All Offers</span>
+            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+        </a>
+    </div>
+
+    <div class="relative w-full overflow-hidden">
+        <div class="brand-marquee-track gap-5 px-4">
+            <?php
+            $flashDeals = [
+                [
+                    'brand'    => 'AJIO',
+                    'badge'    => 'MEGA FASHION',
+                    'headline' => 'Flat 80% Off',
+                    'sub'      => 'On Indian Garage, T-Shirts & Footwear',
+                    'price'    => 'Starting ₹147',
+                    'btn'      => 'Grab Deal',
+                    'url'      => 'https://ajiio.in/aKWxj0y',
+                    'gradient' => 'from-slate-900 via-slate-800 to-blue-950',
+                    'accent'   => 'bg-amber-400 text-slate-950',
+                ],
+                [
+                    'brand'    => 'Myntra',
+                    'badge'    => 'BEAUTY & STYLE',
+                    'headline' => 'Upto 70% Off',
+                    'sub'      => 'On Lakme Beauty, Apparel & Sneakers',
+                    'price'    => 'Starting ₹134',
+                    'btn'      => 'Shop Now',
+                    'url'      => 'https://myntr.it/J0aX5Mi',
+                    'gradient' => 'from-pink-600 via-rose-600 to-fuchsia-800',
+                    'accent'   => 'bg-white text-pink-700',
+                ],
+                [
+                    'brand'    => 'Amazon.in',
+                    'badge'    => 'BLOCKBUSTER DEALS',
+                    'headline' => 'Upto 60% Off',
+                    'sub'      => 'On Mobiles, Laptops & Home Appliances',
+                    'price'    => '+ Bank Cashback',
+                    'btn'      => 'Shop Amazon',
+                    'url'      => 'https://www.amazon.in/?tag=payprome-21',
+                    'gradient' => 'from-amber-500 via-orange-600 to-slate-900',
+                    'accent'   => 'bg-slate-950 text-amber-300',
+                ],
+                [
+                    'brand'    => 'Flipkart',
+                    'badge'    => 'SUPER VALUE DAYS',
+                    'headline' => 'Flat 50%–75% Off',
+                    'sub'      => 'On Electronics, Fashion & Daily Needs',
+                    'price'    => 'Extra Exchange Off',
+                    'btn'      => 'Shop Flipkart',
+                    'url'      => 'https://fktr.in/ExLdiXu',
+                    'gradient' => 'from-blue-600 via-indigo-700 to-slate-900',
+                    'accent'   => 'bg-yellow-300 text-slate-950',
+                ],
+                [
+                    'brand'    => 'Nykaa',
+                    'badge'    => 'GLOW SALE',
+                    'headline' => 'Upto 40% Off',
+                    'sub'      => 'On Skincare, Makeup & Wellness Combos',
+                    'price'    => '+ Free Gifts',
+                    'btn'      => 'Grab Offer',
+                    'url'      => 'https://bitli.in/y6eScUr',
+                    'gradient' => 'from-rose-500 via-pink-700 to-purple-900',
+                    'accent'   => 'bg-amber-300 text-slate-950',
+                ],
+                [
+                    'brand'    => 'MakeMyTrip',
+                    'badge'    => 'TRAVEL FEST',
+                    'headline' => 'Flat ₹5,000 Off',
+                    'sub'      => 'On Domestic Flights & Luxury Hotels',
+                    'price'    => 'Instant Discount',
+                    'btn'      => 'Book Now',
+                    'url'      => 'https://bitli.in/2xXETWV',
+                    'gradient' => 'from-red-600 via-rose-700 to-slate-900',
+                    'accent'   => 'bg-white text-red-700',
+                ],
+                [
+                    'brand'    => 'Croma',
+                    'badge'    => 'GADGETS & TV',
+                    'headline' => '₹5,000 Cashback',
+                    'sub'      => 'On Smart TVs, ACs & 5G Smartphones',
+                    'price'    => 'No-Cost EMI',
+                    'btn'      => 'Shop Croma',
+                    'url'      => 'https://bitli.in/MLuz3f3',
+                    'gradient' => 'from-teal-600 via-emerald-700 to-slate-900',
+                    'accent'   => 'bg-amber-300 text-slate-950',
+                ],
+                [
+                    'brand'    => 'Tata CLiQ',
+                    'badge'    => 'LUXURY & WATCHES',
+                    'headline' => 'Extra 10% Off',
+                    'sub'      => 'On Authentic Watches, Audio & Fashion',
+                    'price'    => '100% Genuine',
+                    'btn'      => 'Explore Deal',
+                    'url'      => 'https://bitli.in/Ux6aV5r',
+                    'gradient' => 'from-indigo-600 via-violet-700 to-slate-900',
+                    'accent'   => 'bg-cyan-300 text-slate-950',
+                ],
+            ];
+            $loopFlashDeals = array_merge($flashDeals, $flashDeals);
+            foreach ($loopFlashDeals as $deal):
+            ?>
+                <a href="<?= htmlspecialchars($deal['url'], ENT_QUOTES, 'UTF-8') ?>"
+                   target="_blank"
+                   rel="nofollow sponsored noopener"
+                   class="w-72 sm:w-80 shrink-0 rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition flex flex-col justify-between group">
+                    <!-- Colorful Banner Top -->
+                    <div class="bg-gradient-to-br <?= $deal['gradient'] ?> p-5 text-white relative">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="bg-white text-slate-950 text-xs font-black px-3 py-1 rounded-full shadow-xs">
+                                <?= htmlspecialchars($deal['brand'], ENT_QUOTES, 'UTF-8') ?>
+                            </span>
+                            <span class="<?= $deal['accent'] ?> text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md">
+                                <?= htmlspecialchars($deal['badge'], ENT_QUOTES, 'UTF-8') ?>
+                            </span>
+                        </div>
+                        <div class="text-2xl sm:text-3xl font-black tracking-tight leading-none mb-1.5">
+                            <?= htmlspecialchars($deal['headline'], ENT_QUOTES, 'UTF-8') ?>
+                        </div>
+                        <p class="text-xs text-white/90 font-medium line-clamp-1">
+                            <?= htmlspecialchars($deal['sub'], ENT_QUOTES, 'UTF-8') ?>
+                        </p>
+                    </div>
+
+                    <!-- Card Bottom Action Bar -->
+                    <div class="px-4 py-3 bg-white flex items-center justify-between gap-2">
+                        <div>
+                            <span class="block text-[10px] font-bold uppercase text-slate-400">Special Offer</span>
+                            <span class="text-xs font-extrabold text-slate-900"><?= htmlspecialchars($deal['price'], ENT_QUOTES, 'UTF-8') ?></span>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 bg-emerald-600 group-hover:bg-promeBlue text-white text-xs font-extrabold px-3.5 py-2 rounded-xl transition">
+                            <span><?= htmlspecialchars($deal['btn'], ENT_QUOTES, 'UTF-8') ?></span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </span>
+                    </div>
                 </a>
             <?php endforeach; ?>
         </div>

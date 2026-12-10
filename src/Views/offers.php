@@ -108,7 +108,7 @@ $extractDiscountInfo = static function (string $title, string $desc): string {
 
 // Direct Partner Portals for Travel & Shopping (Auto-monetized via Cuelinks JS)
 $travelPartners = [
-    ['name' => 'MakeMyTrip', 'tag' => 'Flights, Hotels & Holidays', 'offer' => 'Up to ₹5,000 Off on Domestic & Int. Flights', 'url' => 'https://www.makemytrip.com/', 'domain' => 'makemytrip.com', 'btn' => 'Book on MakeMyTrip'],
+    ['name' => 'MakeMyTrip', 'tag' => 'Flights, Hotels & Holidays', 'offer' => 'Up to ₹5,000 Off on Domestic & Int. Flights', 'url' => 'https://bitli.in/2xXETWV', 'domain' => 'makemytrip.com', 'btn' => 'Book on MakeMyTrip'],
     ['name' => 'Goibibo', 'tag' => 'Hotels, Flights & Cabs', 'offer' => 'Flat 15% Off on Hotel Bookings + Bank Deals', 'url' => 'https://www.goibibo.com/', 'domain' => 'goibibo.com', 'btn' => 'Book on Goibibo'],
     ['name' => 'EaseMyTrip', 'tag' => 'Zero Convenience Fee Flights', 'offer' => 'Save up to ₹3,000 on Flight & Bus Tickets', 'url' => 'https://www.easemytrip.com/', 'domain' => 'easemytrip.com', 'btn' => 'Book on EaseMyTrip'],
     ['name' => 'Cleartrip', 'tag' => 'Flights & Hotel Stays', 'offer' => 'Instant Bank Discounts on Round-Trip Flights', 'url' => 'https://www.cleartrip.com/', 'domain' => 'cleartrip.com', 'btn' => 'Book on Cleartrip'],
@@ -119,13 +119,13 @@ $travelPartners = [
 ];
 
 $shoppingPartners = [
-    ['name' => 'Amazon.in', 'tag' => 'Mobiles, Electronics & Home', 'offer' => 'Up to 60% Off + Instant Bank Cashback', 'url' => 'https://www.amazon.in/', 'domain' => 'amazon.in', 'btn' => 'Shop on Amazon'],
-    ['name' => 'Flipkart', 'tag' => 'Fashion, Mobiles & Appliances', 'offer' => 'Super Value Days + Extra Exchange Bonus', 'url' => 'https://www.flipkart.com/', 'domain' => 'flipkart.com', 'btn' => 'Shop on Flipkart'],
-    ['name' => 'Myntra', 'tag' => 'Branded Fashion & Footwear', 'offer' => '40%–70% Off on Top Apparel & Lifestyle Brands', 'url' => 'https://www.myntra.com/', 'domain' => 'myntra.com', 'btn' => 'Shop on Myntra'],
-    ['name' => 'AJIO', 'tag' => 'Trendy Styles & Sneakers', 'offer' => 'Flat ₹500 Off on Orders Above ₹2,499', 'url' => 'https://www.ajio.com/', 'domain' => 'ajio.com', 'btn' => 'Shop on AJIO'],
-    ['name' => 'Tata CLiQ', 'tag' => 'Authentic Luxury & Gadgets', 'offer' => 'Extra 10% Instant Discount on Top Brands', 'url' => 'https://www.tatacliq.com/', 'domain' => 'tatacliq.com', 'btn' => 'Shop on Tata CLiQ'],
-    ['name' => 'Croma', 'tag' => 'Laptops, TVs & Home Appliances', 'offer' => 'Up to ₹5,000 Bank Cashback + No-Cost EMI', 'url' => 'https://www.croma.com/', 'domain' => 'croma.com', 'btn' => 'Shop on Croma'],
-    ['name' => 'Nykaa', 'tag' => 'Beauty, Skincare & Wellness', 'offer' => 'Up to 40% Off + Free Gifts on Top Combos', 'url' => 'https://www.nykaa.com/', 'domain' => 'nykaa.com', 'btn' => 'Shop on Nykaa'],
+    ['name' => 'Amazon.in', 'tag' => 'Mobiles, Electronics & Home', 'offer' => 'Up to 60% Off + Instant Bank Cashback', 'url' => 'https://www.amazon.in/?tag=payprome-21', 'domain' => 'amazon.in', 'btn' => 'Shop on Amazon'],
+    ['name' => 'Flipkart', 'tag' => 'Fashion, Mobiles & Appliances', 'offer' => 'Super Value Days + Extra Exchange Bonus', 'url' => 'https://fktr.in/ExLdiXu', 'domain' => 'flipkart.com', 'btn' => 'Shop on Flipkart'],
+    ['name' => 'Myntra', 'tag' => 'Branded Fashion & Footwear', 'offer' => '40%–70% Off on Top Apparel & Lifestyle Brands', 'url' => 'https://myntr.it/J0aX5Mi', 'domain' => 'myntra.com', 'btn' => 'Shop on Myntra'],
+    ['name' => 'AJIO', 'tag' => 'Trendy Styles & Sneakers', 'offer' => 'Flat ₹500 Off on Orders Above ₹2,499', 'url' => 'https://ajiio.in/aKWxj0y', 'domain' => 'ajio.com', 'btn' => 'Shop on AJIO'],
+    ['name' => 'Tata CLiQ', 'tag' => 'Authentic Luxury & Gadgets', 'offer' => 'Extra 10% Instant Discount on Top Brands', 'url' => 'https://bitli.in/Ux6aV5r', 'domain' => 'tatacliq.com', 'btn' => 'Shop on Tata CLiQ'],
+    ['name' => 'Croma', 'tag' => 'Laptops, TVs & Home Appliances', 'offer' => 'Up to ₹5,000 Bank Cashback + No-Cost EMI', 'url' => 'https://bitli.in/MLuz3f3', 'domain' => 'croma.com', 'btn' => 'Shop on Croma'],
+    ['name' => 'Nykaa', 'tag' => 'Beauty, Skincare & Wellness', 'offer' => 'Up to 40% Off + Free Gifts on Top Combos', 'url' => 'https://bitli.in/y6eScUr', 'domain' => 'nykaa.com', 'btn' => 'Shop on Nykaa'],
     ['name' => 'OPPO Store', 'tag' => 'Official 5G Smartphones', 'offer' => 'Up to 15% Bank Discount + Exchange Bonus', 'url' => 'https://www.oppo.com/in/store/', 'domain' => 'oppo.com', 'btn' => 'Shop OPPO Store'],
 ];
 
@@ -192,6 +192,53 @@ $heroConfig = [
         </div>
     </div>
 </section>
+
+<!-- Colorful Mega Flash Deals Grid (Shown on All Offers Tab) -->
+<?php if ($activeTab === 'all'): ?>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+    <div class="flex items-center justify-between mb-5">
+        <h2 class="text-xl font-extrabold text-slate-900">
+            <i class="fa-solid fa-fire text-rose-600 mr-2"></i> Today's Top Mega Deals &amp; Sale Banners
+        </h2>
+        <span class="text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-lg">Instant Partner Savings</span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <?php
+        $bannerDeals = [
+            ['brand' => 'AJIO', 'badge' => 'MEGA FASHION', 'headline' => 'Flat 80% Off', 'sub' => 'Indian Garage Clothing, T-Shirts & Sneakers', 'price' => 'Starting ₹147', 'btn' => 'Grab 80% Deal', 'url' => 'https://ajiio.in/aKWxj0y', 'gradient' => 'from-slate-900 via-slate-800 to-blue-950'],
+            ['brand' => 'Myntra', 'badge' => 'BEAUTY & FASHION', 'headline' => 'Upto 70% Off', 'sub' => 'Lakme Beauty Products & Top Brands', 'price' => 'Starting ₹134', 'btn' => 'Shop Beauty Deal', 'url' => 'https://myntr.it/J0aX5Mi', 'gradient' => 'from-pink-600 via-rose-600 to-fuchsia-800'],
+            ['brand' => 'Amazon.in', 'badge' => 'BLOCKBUSTER SALE', 'headline' => 'Upto 60% Off', 'sub' => 'Mobiles, Electronics & Home Essentials', 'price' => '+ Bank Cashback', 'btn' => 'Shop on Amazon', 'url' => 'https://www.amazon.in/?tag=payprome-21', 'gradient' => 'from-amber-500 via-orange-600 to-slate-900'],
+            ['brand' => 'Flipkart', 'badge' => 'SUPER VALUE', 'headline' => '50%–75% Off', 'sub' => 'Smartphones, Fashion & Appliances', 'price' => 'Exchange Bonus', 'btn' => 'Shop on Flipkart', 'url' => 'https://fktr.in/ExLdiXu', 'gradient' => 'from-blue-600 via-indigo-700 to-slate-900'],
+            ['brand' => 'Nykaa', 'badge' => 'GLOW FEST', 'headline' => 'Upto 40% Off', 'sub' => 'Skincare, Makeup & Wellness Combos', 'price' => '+ Free Gifts', 'btn' => 'Shop on Nykaa', 'url' => 'https://bitli.in/y6eScUr', 'gradient' => 'from-rose-500 via-pink-700 to-purple-900'],
+            ['brand' => 'MakeMyTrip', 'badge' => 'FLIGHTS & HOTELS', 'headline' => 'Flat ₹5,000 Off', 'sub' => 'Domestic Flights & Verified Hotel Stays', 'price' => 'Instant Off', 'btn' => 'Book Tickets', 'url' => 'https://bitli.in/2xXETWV', 'gradient' => 'from-red-600 via-rose-700 to-slate-900'],
+            ['brand' => 'Croma', 'badge' => 'ELECTRONICS FEST', 'headline' => '₹5,000 Cashback', 'sub' => 'Laptops, Smart TVs & Home Appliances', 'price' => 'No-Cost EMI', 'btn' => 'Shop on Croma', 'url' => 'https://bitli.in/MLuz3f3', 'gradient' => 'from-teal-600 via-emerald-700 to-slate-900'],
+            ['brand' => 'Tata CLiQ', 'badge' => 'LUXURY STORE', 'headline' => 'Extra 10% Off', 'sub' => 'Authentic Watches, Gadgets & Apparel', 'price' => '100% Genuine', 'btn' => 'Shop Tata CLiQ', 'url' => 'https://bitli.in/Ux6aV5r', 'gradient' => 'from-indigo-600 via-violet-700 to-slate-900'],
+        ];
+        foreach ($bannerDeals as $bd):
+        ?>
+            <a href="<?= $e($bd['url']) ?>" target="_blank" rel="nofollow sponsored noopener"
+               class="rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition flex flex-col justify-between group">
+                <div class="bg-gradient-to-br <?= $bd['gradient'] ?> p-5 text-white">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="bg-white text-slate-950 text-xs font-black px-3 py-1 rounded-full"><?= $e($bd['brand']) ?></span>
+                        <span class="bg-amber-400 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded-md"><?= $e($bd['badge']) ?></span>
+                    </div>
+                    <div class="text-2xl font-black tracking-tight mb-1"><?= $e($bd['headline']) ?></div>
+                    <p class="text-xs text-white/90 line-clamp-2"><?= $e($bd['sub']) ?></p>
+                </div>
+                <div class="px-4 py-3 bg-white flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold text-slate-900"><?= $e($bd['price']) ?></span>
+                    <span class="inline-flex items-center gap-1 bg-emerald-600 group-hover:bg-promeBlue text-white text-xs font-extrabold px-3.5 py-2 rounded-xl transition">
+                        <span><?= $e($bd['btn']) ?></span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </span>
+                </div>
+            </a>
+        <?php endforeach; ?>
+    </div>
+</section>
+<?php endif; ?>
 
 <!-- Direct Travel & Ticket Booking Portals (Shown on Travel Tab) -->
 <?php if ($activeTab === 'travel'): ?>
