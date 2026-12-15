@@ -164,9 +164,7 @@ final class AuthController
             'prilixa_user_id' => $user['prilixa_user_id'] ?? null,
         ];
 
-        $welcomeMsg = ($user['user_type'] === 'prilixa_member')
-            ? 'Welcome back, Prilixa Member! Your commission benefits are active.'
-            : ($isNewUser ? 'Account created & logged in successfully!' : 'Logged in successfully!');
+        $welcomeMsg = $isNewUser ? 'Account created & logged in successfully!' : 'Logged in successfully!';
 
         return $this->jsonResponse([
             'status'      => 'success',

@@ -77,9 +77,6 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
                 <?php if (!empty($_SESSION['auth_user'])): ?>
                     <div class="inline-flex items-center gap-2 bg-promeLight border border-blue-200 px-3 py-1.5 rounded-xl text-xs font-bold text-promeBlue">
                         <span>+91-<?= $e((string)$_SESSION['auth_user']['mobile']) ?></span>
-                        <?php if (($_SESSION['auth_user']['user_type'] ?? '') === 'prilixa_member'): ?>
-                            <span class="bg-amber-600 text-white text-[10px] px-1.5 py-0.5 rounded">Prilixa Partner</span>
-                        <?php endif; ?>
                         <a href="/logout" class="text-red-600 hover:underline ml-1">Logout</a>
 						<?php if (($_SESSION['auth_user']['user_type'] ?? '') === 'admin'): ?>
     <a href="/admin" class="bg-promeBlue text-white text-[11px] px-2 py-0.5 rounded hover:bg-promeDark">Admin Panel</a>
@@ -173,7 +170,7 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
             <div style="margin-bottom:16px;">
                 <span style="background:#EFF6FF; color:#003B95; font-size:11px; font-weight:700; padding:4px 8px; border-radius:6px; text-transform:uppercase;">Instant Mobile Verification</span>
                 <h3 style="margin:10px 0 4px; color:#0F172A; font-size:20px; font-weight:700;">Login or Register on PayProme</h3>
-                <p style="margin:0; color:#64748B; font-size:13px;">Enter your 10-digit mobile number. New users are registered automatically; Prilixa members get instant commission benefits.</p>
+                <p style="margin:0; color:#64748B; font-size:13px;">Enter your 10-digit mobile number to verify via OTP and manage your utility bills &amp; recharges.</p>
             </div>
 
             <div id="otpAlertBox" style="display:none; padding:10px 12px; border-radius:8px; font-size:13px; margin-bottom:14px;"></div>
