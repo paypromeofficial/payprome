@@ -190,7 +190,7 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
             <!-- Step 2: 6-Digit OTP Input -->
             <div id="otpStep2" style="display:none;">
                 <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">ENTER 6-DIGIT OTP</label>
-                <input type="text" id="authOtpInput" maxlength="6" placeholder="123456" style="width:100%; box-sizing:border-box; border:1px solid #CBD5E1; border-radius:8px; padding:11px 12px; font-size:18px; letter-spacing:6px; text-align:center; font-weight:700; margin-bottom:14px; outline:none;">
+                <input type="text" id="authOtpInput" maxlength="6" placeholder="••••••" style="width:100%; box-sizing:border-box; border:1px solid #CBD5E1; border-radius:8px; padding:11px 12px; font-size:18px; letter-spacing:6px; text-align:center; font-weight:700; margin-bottom:14px; outline:none;">
                 <button type="button" id="verifyOtpBtn" onclick="handleVerifyOtp()" style="width:100%; background:#0D9488; color:#FFFFFF; border:none; padding:12px; border-radius:8px; font-weight:600; font-size:15px; cursor:pointer;">
                     Verify & Continue
                 </button>

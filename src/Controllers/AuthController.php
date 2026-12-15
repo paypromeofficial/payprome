@@ -73,9 +73,7 @@ final class AuthController
 
             return $this->jsonResponse([
                 'status'  => 'success',
-                'message' => ($otpMode === 'dummy')
-                    ? 'OTP sent to +91-' . $mobile . ' (Testing OTP: 123456)'
-                    : '6-digit verification code sent to +91-' . $mobile,
+                'message' => '6-digit verification code sent to +91-' . $mobile,
             ]);
         } catch (\Throwable $e) {
             error_log('SendOtp Error: ' . $e->getMessage());
