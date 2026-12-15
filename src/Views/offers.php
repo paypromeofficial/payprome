@@ -127,7 +127,51 @@ $shoppingPartners = [
     ['name' => 'Croma', 'tag' => 'Laptops, TVs & Home Appliances', 'offer' => 'Up to ₹5,000 Bank Cashback + No-Cost EMI', 'url' => 'https://bitli.in/MLuz3f3', 'domain' => 'croma.com', 'btn' => 'Shop on Croma'],
     ['name' => 'Nykaa', 'tag' => 'Beauty, Skincare & Wellness', 'offer' => 'Up to 40% Off + Free Gifts on Top Combos', 'url' => 'https://bitli.in/y6eScUr', 'domain' => 'nykaa.com', 'btn' => 'Shop on Nykaa'],
     ['name' => 'OPPO Store', 'tag' => 'Official 5G Smartphones', 'offer' => 'Up to 15% Bank Discount + Exchange Bonus', 'url' => 'https://www.oppo.com/in/store/', 'domain' => 'oppo.com', 'btn' => 'Shop OPPO Store'],
+    ['name' => 'Meesho', 'tag' => 'Lowest Price Fashion & Home', 'offer' => 'Up to 70% Off on Trending Styles & Essentials', 'url' => 'https://www.meesho.com/', 'domain' => 'meesho.com', 'btn' => 'Shop on Meesho'],
+    ['name' => 'boAt Lifestyle', 'tag' => 'Earbuds, Smartwatches & Audio', 'offer' => 'Up to 65% Off on Wireless Audio & Wearables', 'url' => 'https://www.boat-lifestyle.com/', 'domain' => 'boat-lifestyle.com', 'btn' => 'Shop on boAt'],
+    ['name' => 'Mamaearth', 'tag' => 'Toxin-Free Skincare & Haircare', 'offer' => 'Flat 20%–35% Off + Free Gifts on Orders', 'url' => 'https://mamaearth.in/', 'domain' => 'mamaearth.in', 'btn' => 'Shop Mamaearth'],
+    ['name' => 'FirstCry', 'tag' => 'Baby, Kids & Maternity Store', 'offer' => 'Up to 50% Off on Kids Fashion & Baby Care', 'url' => 'https://www.firstcry.com/', 'domain' => 'firstcry.com', 'btn' => 'Shop on FirstCry'],
+    ['name' => 'Samsung India', 'tag' => 'Galaxy Phones, TVs & Appliances', 'offer' => 'Instant Bank Cashback + Exchange Benefits', 'url' => 'https://www.samsung.com/in/offer/', 'domain' => 'samsung.com', 'btn' => 'Shop Samsung'],
+    ['name' => 'OnePlus India', 'tag' => 'Flagship 5G Phones & Buds', 'offer' => 'Up to ₹4,000 Instant Bank Discount', 'url' => 'https://www.oneplus.in/', 'domain' => 'oneplus.in', 'btn' => 'Shop OnePlus'],
+    ['name' => 'Lenskart', 'tag' => 'Eyeglasses, Sunglasses & Lenses', 'offer' => 'Buy 1 Get 1 Free with Gold Membership', 'url' => 'https://www.lenskart.com/', 'domain' => 'lenskart.com', 'btn' => 'Shop Lenskart'],
+    ['name' => 'Domino\'s Pizza', 'tag' => 'Online Food & Pizza Delivery', 'offer' => 'Up to ₹300 Off on Online Pizza Orders', 'url' => 'https://www.dominos.co.in/', 'domain' => 'dominos.co.in', 'btn' => 'Order Domino\'s'],
 ];
+
+// Automatically append ALL other shopping brands connected via Cuelinks API
+$seenShoppingBrands = [];
+foreach ($shoppingPartners as $spItem) {
+    $seenShoppingBrands[strtolower(preg_replace('/[^a-z0-9]/i', '', $spItem['name']))] = true;
+}
+
+foreach ($offers as $apiOffer) {
+    $textBlob = strtolower(($apiOffer['title'] ?? '') . ' ' . ($apiOffer['description'] ?? '') . ' ' . ($apiOffer['category'] ?? ''));
+    $isTravel = (bool) preg_match('/flight|hotel|bus|train|makemytrip|goibibo|easemytrip|cleartrip|redbus|agoda|booking|travel|holiday|ticket|movie|bookmyshow/i', $textBlob);
+    if ($isTravel) {
+        continue;
+    }
+
+    [$apiBrandName, $apiLogoUrl] = $extractBrandInfo($apiOffer);
+    $brandKey = strtolower(preg_replace('/[^a-z0-9]/i', '', $apiBrandName));
+
+    if ($brandKey === '' || $brandKey === 'partnerbrand' || isset($seenShoppingBrands[$brandKey])) {
+        continue;
+    }
+
+    $seenShoppingBrands[$brandKey] = true;
+    $cleanOfferTitle = $cleanText($apiOffer['title'] ?? 'Special Partner Savings');
+    $discountBadge   = $extractDiscountInfo($cleanOfferTitle, $cleanText($apiOffer['description'] ?? ''));
+    $storeUrl        = $apiOffer['affiliate_url'] ?? ($apiOffer['url'] ?? '#');
+
+    $shoppingPartners[] = [
+        'name'     => $apiBrandName,
+        'tag'      => 'Verified Partner Store',
+        'offer'    => $discountBadge !== 'SPECIAL SAVINGS' ? $discountBadge . ' — ' . mb_strimwidth($cleanOfferTitle, 0, 42, '...') : mb_strimwidth($cleanOfferTitle, 0, 55, '...'),
+        'url'      => $storeUrl,
+        'domain'   => '',
+        'logo_url' => $apiLogoUrl,
+        'btn'      => 'Shop on ' . $apiBrandName,
+    ];
+}
 
 // Filter live offers based on selected tab
 $filteredOffers = [];
@@ -377,8 +421,10 @@ function clearBrandSearch() {
             <div class="bg-white rounded-2xl border border-slate-300 shadow-sm hover:shadow-md transition p-5 flex flex-col justify-between">
                 <div>
                     <div class="flex items-center gap-2.5 mb-3">
-                        <img src="https://www.google.com/s2/favicons?domain=<?= urlencode($sp['domain']) ?>&sz=64"
-                             alt="<?= $e($sp['name']) ?>" class="w-8 h-8 rounded-lg border border-slate-200 p-1 bg-white">
+                        <?php $partnerImg = !empty($sp['logo_url']) ? $sp['logo_url'] : ('https://www.google.com/s2/favicons?domain=' . urlencode($sp['domain']) . '&sz=64'); ?>
+                        <img src="<?= $e($partnerImg) ?>"
+                             alt="<?= $e($sp['name']) ?>" class="w-8 h-8 rounded-lg border border-slate-200 p-1 bg-white object-contain"
+                             onerror="this.style.display='none'">
                         <div>
                             <h3 class="font-extrabold text-slate-950 text-base leading-tight"><?= $e($sp['name']) ?></h3>
                             <span class="text-[11px] font-semibold text-slate-500"><?= $e($sp['tag']) ?></span>
