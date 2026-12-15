@@ -5,7 +5,9 @@ use Dotenv\Dotenv;
 use League\Route\Router;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use Nyholm\Psr7Server\ServerRequestCreator;
+use PayProme\Controllers\AdminController;
 use PayProme\Controllers\AuthController;
+
 use PayProme\Controllers\ContactController;
 use PayProme\Controllers\HomeController;
 use PayProme\Controllers\PageController;
@@ -52,6 +54,10 @@ $router->post('/contact', [ContactController::class, 'submitForm']);
 $router->post('/api/auth/send-otp', [AuthController::class, 'sendOtp']);
 $router->post('/api/auth/verify-otp', [AuthController::class, 'verifyOtp']);
 $router->get('/logout', [AuthController::class, 'logout']);
+$router->get('/admin', [AdminController::class, 'dashboard']);
+$router->post('/admin/sync-prilixa', [AdminController::class, 'syncPrilixaMember']);
+$router->post('/admin/toggle-status', [AdminController::class, 'toggleUserStatus']);
+$router->post('/api/prilixa/sync-user', [AdminController::class, 'apiSyncFromPrilixa']);
 
 // Dispatch Request
 try {

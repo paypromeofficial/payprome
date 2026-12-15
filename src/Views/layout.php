@@ -81,6 +81,9 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
                             <span class="bg-amber-600 text-white text-[10px] px-1.5 py-0.5 rounded">Prilixa Partner</span>
                         <?php endif; ?>
                         <a href="/logout" class="text-red-600 hover:underline ml-1">Logout</a>
+						<?php if (($_SESSION['auth_user']['user_type'] ?? '') === 'admin'): ?>
+    <a href="/admin" class="bg-promeBlue text-white text-[11px] px-2 py-0.5 rounded hover:bg-promeDark">Admin Panel</a>
+<?php endif; ?>
                     </div>
                 <?php else: ?>
                     <button type="button" onclick="openOtpModal()" class="bg-slate-900 hover:bg-promeDark text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
@@ -278,7 +281,5 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
         }
     }
     </script>
-</body>
-</html>
 </body>
 </html>

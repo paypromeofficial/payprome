@@ -27,6 +27,9 @@ final class CsrfMiddleware implements MiddlewareInterface
         }
 
         $method = strtoupper($request->getMethod());
+		if ($request->getUri()->getPath() === '/api/prilixa/sync-user') {
+            return $handler->handle($request);
+        }
         if (in_array($method, ['POST', 'PUT', 'DELETE', 'PATCH'], true)) {
             $parsedBody = (array)$request->getParsedBody();
             $submittedToken = (string)($parsedBody['csrf_token'] ?? $request->getHeaderLine('X-CSRF-Token'));
