@@ -69,6 +69,24 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
 
                 <form id="bbps-fetch-form" class="space-y-4">
                     <input type="hidden" name="csrf_token" value="<?= $e($_SESSION['csrf_token'] ?? '') ?>">
+					<!-- Quick Biller / Company Search (Recharge & Bills) -->
+<div class="mb-4 relative">
+    <label class="block text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mb-1.5">
+        Search Operator / Biller Company
+    </label>
+    <div class="relative flex items-center">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-slate-400 text-sm"></i>
+        <input 
+            type="text" 
+            id="billerQuickSearch" 
+            oninput="searchBillerCompany(this.value)" 
+            placeholder="Type Jio, Airtel, JVVNL, Tata Power, SBI, FASTag, LIC..." 
+            class="w-full pl-9 pr-8 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 font-medium focus:bg-white focus:border-promeBlue outline-none transition"
+        >
+        <button type="button" id="clearBillerSearchBtn" onclick="clearBillerSearch()" style="display:none;" class="absolute right-3 text-slate-400 hover:text-red-500 text-sm font-bold cursor-pointer">&times;</button>
+    </div>
+    <div id="billerSearchSuggestions" style="display:none;" class="absolute left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-xl z-30 max-h-56 overflow-y-auto divide-y divide-slate-100"></div>
+</div>
                     
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
@@ -701,5 +719,81 @@ function selectBbpsService(catKey, serviceName) {
     if (consumerInput) {
         setTimeout(() => consumerInput.focus(), 450);
     }
+}
+</script>
+<script>
+const allBillersIndex = [];
+Object.entries(BBPS_DATA).forEach(([catKey, catObj]) => {
+    const cleanCatLabel = catObj.title.replace(' Payment', '').replace(' Booking', '');
+    catObj.billers.forEach(billerName => {
+        allBillersIndex.push({
+            name: billerName,
+            category: catKey,
+            categoryLabel: cleanCatLabel
+        });
+    });
+});
+
+function searchBillerCompany(rawQuery) {
+    const query = rawQuery.toLowerCase().trim();
+    const box = document.getElementById('billerSearchSuggestions');
+    const clearBtn = document.getElementById('clearBillerSearchBtn');
+
+    clearBtn.style.display = query.length > 0 ? 'block' : 'none';
+
+    if (query.length === 0) {
+        box.style.display = 'none';
+        return;
+    }
+
+    const matches = allBillersIndex.filter(item =>
+        item.name.toLowerCase().includes(query) ||
+        item.categoryLabel.toLowerCase().includes(query)
+    ).slice(0, 12);
+
+    if (matches.length === 0) {
+        box.innerHTML = '<div class="px-4 py-3 text-xs text-slate-500">No matching operator found for "' + rawQuery.replace(/</g, '&lt;') + '"</div>';
+        box.style.display = 'block';
+        return;
+    }
+
+    box.innerHTML = matches.map((item, idx) => `
+        <button type="button" onclick="selectSearchedBiller(${idx}, '${encodeURIComponent(query)}')" class="w-full text-left px-4 py-2.5 hover:bg-blue-50 flex items-center justify-between text-xs cursor-pointer">
+            <span class="font-bold text-slate-800">${item.name}</span>
+            <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px] font-semibold">${item.categoryLabel}</span>
+        </button>
+    `).join('');
+    box.style.display = 'block';
+}
+
+function selectSearchedBiller(matchIndex, encodedQuery) {
+    const query = decodeURIComponent(encodedQuery).toLowerCase();
+    const matches = allBillersIndex.filter(item =>
+        item.name.toLowerCase().includes(query) ||
+        item.categoryLabel.toLowerCase().includes(query)
+    );
+    const chosen = matches[matchIndex];
+    if (!chosen) return;
+
+    const catSelect = document.getElementById('category-select');
+    const billerSelect = document.getElementById('biller-select');
+
+    if (catSelect) {
+        catSelect.value = chosen.category;
+    }
+    updateBbpsFormUI(chosen.category);
+
+    if (billerSelect) {
+        billerSelect.value = chosen.name;
+    }
+
+    document.getElementById('billerQuickSearch').value = chosen.name;
+    document.getElementById('billerSearchSuggestions').style.display = 'none';
+}
+
+function clearBillerSearch() {
+    document.getElementById('billerQuickSearch').value = '';
+    document.getElementById('billerSearchSuggestions').style.display = 'none';
+    document.getElementById('clearBillerSearchBtn').style.display = 'none';
 }
 </script>

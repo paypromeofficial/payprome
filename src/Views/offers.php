@@ -189,9 +189,94 @@ $heroConfig = [
                class="px-4 py-2 rounded-xl text-xs font-extrabold transition <?= $activeTab === 'travel' ? 'bg-promeCyan text-promeDark shadow-sm' : 'text-white hover:bg-white/10' ?>">
                 <i class="fa-solid fa-plane-departure mr-1.5"></i> Ticket &amp; Travel
             </a>
+		
         </div>
+		
     </div>
 </section>
+<!-- Universal Brand / Company Search Bar (All Offers, Coupons, Shopping, Travel) -->
+<div class="max-w-2xl mx-auto mt-6 px-4">
+    <div class="relative flex items-center bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+        <span class="pl-4 text-slate-400">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </span>
+        <input 
+            type="text" 
+            id="brandSearchInput" 
+            oninput="filterOffersByCompany()" 
+            placeholder="Search company or brand (e.g. Amazon, Flipkart, Myntra, MakeMyTrip, IRCTC, Boat)..." 
+            class="w-full py-3.5 px-3.5 text-sm text-slate-800 placeholder-slate-400 outline-none"
+        >
+        <button 
+            type="button" 
+            id="clearSearchBtn" 
+            onclick="clearBrandSearch()" 
+            style="display:none;" 
+            class="pr-4 text-xs font-bold text-slate-400 hover:text-red-600 cursor-pointer"
+        >
+            Clear &times;
+        </button>
+    </div>
+    <p id="searchResultCount" class="text-center text-xs text-slate-600 mt-2 font-semibold" style="display:none;"></p>
+</div>
+
+<!-- No Results Box -->
+<div id="noOffersFound" style="display:none;" class="max-w-xl mx-auto my-10 bg-white border border-slate-200 rounded-2xl p-8 text-center shadow-sm">
+    <i class="fa-solid fa-magnifying-glass text-3xl text-slate-300 mb-3"></i>
+    <h3 class="text-lg font-bold text-slate-800">No offers found for "<span id="searchedTermText"></span>"</h3>
+    <p class="text-sm text-slate-500 mt-1">Try searching another brand name or switch to "All Offers".</p>
+    <button type="button" onclick="clearBrandSearch()" class="mt-4 bg-promeBlue text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer">
+        Show All Offers
+    </button>
+</div>
+
+<script>
+function filterOffersByCompany() {
+    const input = document.getElementById('brandSearchInput');
+    const query = input.value.toLowerCase().trim();
+    const clearBtn = document.getElementById('clearSearchBtn');
+    const countLabel = document.getElementById('searchResultCount');
+    const noResultsBox = document.getElementById('noOffersFound');
+    const searchedTermSpan = document.getElementById('searchedTermText');
+
+    clearBtn.style.display = query.length > 0 ? 'inline-block' : 'none';
+
+    const cards = document.querySelectorAll('main .grid > div');
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+        if (card.contains(input)) return;
+        const text = card.innerText.toLowerCase();
+        if (query === '' || text.includes(query)) {
+            card.style.display = '';
+            visibleCount++;
+        } else {
+            card.style.display = 'none';
+        }
+    });
+
+    if (query.length > 0) {
+        countLabel.style.display = 'block';
+        countLabel.textContent = visibleCount + ' matching offer(s) found';
+        if (visibleCount === 0) {
+            noResultsBox.style.display = 'block';
+            searchedTermSpan.textContent = input.value.trim();
+        } else {
+            noResultsBox.style.display = 'none';
+        }
+    } else {
+        countLabel.style.display = 'none';
+        noResultsBox.style.display = 'none';
+    }
+}
+
+function clearBrandSearch() {
+    const input = document.getElementById('brandSearchInput');
+    input.value = '';
+    filterOffersByCompany();
+    input.focus();
+}
+</script>
 
 <!-- Colorful Mega Flash Deals Grid (Shown on All Offers Tab) -->
 <?php if ($activeTab === 'all'): ?>
