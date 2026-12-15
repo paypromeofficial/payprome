@@ -5,6 +5,7 @@ use Dotenv\Dotenv;
 use League\Route\Router;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use Nyholm\Psr7Server\ServerRequestCreator;
+use PayProme\Controllers\AuthController;
 use PayProme\Controllers\ContactController;
 use PayProme\Controllers\HomeController;
 use PayProme\Controllers\PageController;
@@ -48,6 +49,9 @@ $router->get('/refund-policy', [PageController::class, 'refund']);
 $router->get('/contact', [ContactController::class, 'showForm']);
 $router->get('/offers', [OfferController::class, 'index']);
 $router->post('/contact', [ContactController::class, 'submitForm']);
+$router->post('/api/auth/send-otp', [AuthController::class, 'sendOtp']);
+$router->post('/api/auth/verify-otp', [AuthController::class, 'verifyOtp']);
+$router->get('/logout', [AuthController::class, 'logout']);
 
 // Dispatch Request
 try {

@@ -66,14 +66,29 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
                 <a href="/contact" class="hover:text-promeBlue transition">Contact & Support</a>
             </nav>
 
-            <div class="flex items-center gap-3">
-                <span class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-promeLight text-promeBlue text-xs font-bold border border-blue-100">
+            <div class="flex items-center gap-2.5">
+                <span class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-promeLight text-promeBlue text-xs font-bold border border-blue-100">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Instant Bill Fetch
                 </span>
-                <a href="/#bill-desk" class="bg-promeBlue hover:bg-promeDark text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md shadow-blue-900/15 transition">
+                <a href="/#bill-desk" class="bg-promeBlue hover:bg-promeDark text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-md shadow-blue-900/15 transition">
                     Pay Now
                 </a>
+
+                <?php if (!empty($_SESSION['auth_user'])): ?>
+                    <div class="inline-flex items-center gap-2 bg-promeLight border border-blue-200 px-3 py-1.5 rounded-xl text-xs font-bold text-promeBlue">
+                        <span>+91-<?= $e((string)$_SESSION['auth_user']['mobile']) ?></span>
+                        <?php if (($_SESSION['auth_user']['user_type'] ?? '') === 'prilixa_member'): ?>
+                            <span class="bg-amber-600 text-white text-[10px] px-1.5 py-0.5 rounded">Prilixa Partner</span>
+                        <?php endif; ?>
+                        <a href="/logout" class="text-red-600 hover:underline ml-1">Logout</a>
+                    </div>
+                <?php else: ?>
+                    <button type="button" onclick="openOtpModal()" class="bg-slate-900 hover:bg-promeDark text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+                        Login / Register
+                    </button>
+                <?php endif; ?>
             </div>
+       
         </div>
     </header>
 
@@ -147,6 +162,123 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
         document.getElementsByTagName('body')[0].appendChild(s);
       }());
 </script>
+            <!-- Unified Mobile OTP Login & Register Modal -->
+    <div id="otpAuthModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.65); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+        <div style="background:#FFFFFF; width:100%; max-width:400px; border-radius:14px; padding:24px; box-shadow:0 20px 40px rgba(0,0,0,0.2); position:relative;">
+            <button type="button" onclick="closeOtpModal()" style="position:absolute; top:14px; right:16px; background:none; border:none; font-size:22px; color:#64748B; cursor:pointer;">&times;</button>
             
+            <div style="margin-bottom:16px;">
+                <span style="background:#EFF6FF; color:#003B95; font-size:11px; font-weight:700; padding:4px 8px; border-radius:6px; text-transform:uppercase;">Instant Mobile Verification</span>
+                <h3 style="margin:10px 0 4px; color:#0F172A; font-size:20px; font-weight:700;">Login or Register on PayProme</h3>
+                <p style="margin:0; color:#64748B; font-size:13px;">Enter your 10-digit mobile number. New users are registered automatically; Prilixa members get instant commission benefits.</p>
+            </div>
+
+            <div id="otpAlertBox" style="display:none; padding:10px 12px; border-radius:8px; font-size:13px; margin-bottom:14px;"></div>
+
+            <!-- Step 1: Mobile Input -->
+            <div id="otpStep1">
+                <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">MOBILE NUMBER</label>
+                <div style="display:flex; border:1px solid #CBD5E1; border-radius:8px; overflow:hidden; margin-bottom:14px;">
+                    <span style="background:#F8FAFC; padding:11px 12px; font-weight:600; color:#334155; border-right:1px solid #CBD5E1;">+91</span>
+                    <input type="tel" id="authMobileInput" maxlength="10" placeholder="Enter 10-digit Mobile Number" style="flex:1; border:none; padding:11px 12px; font-size:15px; outline:none;">
+                </div>
+                <button type="button" id="sendOtpBtn" onclick="handleSendOtp()" style="width:100%; background:#003B95; color:#FFFFFF; border:none; padding:12px; border-radius:8px; font-weight:600; font-size:15px; cursor:pointer;">
+                    Get OTP &rarr;
+                </button>
+            </div>
+
+            <!-- Step 2: 6-Digit OTP Input -->
+            <div id="otpStep2" style="display:none;">
+                <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">ENTER 6-DIGIT OTP</label>
+                <input type="text" id="authOtpInput" maxlength="6" placeholder="123456" style="width:100%; box-sizing:border-box; border:1px solid #CBD5E1; border-radius:8px; padding:11px 12px; font-size:18px; letter-spacing:6px; text-align:center; font-weight:700; margin-bottom:14px; outline:none;">
+                <button type="button" id="verifyOtpBtn" onclick="handleVerifyOtp()" style="width:100%; background:#0D9488; color:#FFFFFF; border:none; padding:12px; border-radius:8px; font-weight:600; font-size:15px; cursor:pointer;">
+                    Verify & Continue
+                </button>
+                <button type="button" onclick="resetOtpSteps()" style="width:100%; background:none; border:none; color:#003B95; font-size:13px; margin-top:10px; cursor:pointer;">
+                    &larr; Change Mobile Number
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    const csrfToken = "<?= $e($csrfToken) ?>";
+
+    function openOtpModal() {
+        document.getElementById('otpAuthModal').style.display = 'flex';
+        resetOtpSteps();
+    }
+    function closeOtpModal() {
+        document.getElementById('otpAuthModal').style.display = 'none';
+    }
+    function resetOtpSteps() {
+        document.getElementById('otpStep1').style.display = 'block';
+        document.getElementById('otpStep2').style.display = 'none';
+        document.getElementById('otpAlertBox').style.display = 'none';
+    }
+    function showOtpAlert(msg, isError) {
+        const box = document.getElementById('otpAlertBox');
+        box.style.display = 'block';
+        box.style.background = isError ? '#FEF2F2' : '#ECFDF5';
+        box.style.color = isError ? '#B91C1C' : '#047857';
+        box.style.border = isError ? '1px solid #FECACA' : '1px solid #A7F3D0';
+        box.textContent = msg;
+    }
+
+    async function handleSendOtp() {
+        const mobile = document.getElementById('authMobileInput').value.trim();
+        const btn = document.getElementById('sendOtpBtn');
+        btn.disabled = true; btn.textContent = 'Sending OTP...';
+
+        try {
+            const res = await fetch('/api/auth/send-otp', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken },
+                body: JSON.stringify({ mobile })
+            });
+            const data = await res.json();
+            if (data.status === 'success') {
+                showOtpAlert(data.message, false);
+                document.getElementById('otpStep1').style.display = 'none';
+                document.getElementById('otpStep2').style.display = 'block';
+                document.getElementById('authOtpInput').focus();
+            } else {
+                showOtpAlert(data.message || 'Failed to send OTP.', true);
+            }
+        } catch (e) {
+            showOtpAlert('Network error. Please try again.', true);
+        } finally {
+            btn.disabled = false; btn.textContent = 'Get OTP \u2192';
+        }
+    }
+
+    async function handleVerifyOtp() {
+        const mobile = document.getElementById('authMobileInput').value.trim();
+        const otp = document.getElementById('authOtpInput').value.trim();
+        const btn = document.getElementById('verifyOtpBtn');
+        btn.disabled = true; btn.textContent = 'Verifying...';
+
+        try {
+            const res = await fetch('/api/auth/verify-otp', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken },
+                body: JSON.stringify({ mobile, otp })
+            });
+            const data = await res.json();
+            if (data.status === 'success') {
+                showOtpAlert(data.message, false);
+                setTimeout(() => window.location.reload(), 900);
+            } else {
+                showOtpAlert(data.message || 'Verification failed.', true);
+            }
+        } catch (e) {
+            showOtpAlert('Network error. Please try again.', true);
+        } finally {
+            btn.disabled = false; btn.textContent = 'Verify & Continue';
+        }
+    }
+    </script>
+</body>
+</html>
 </body>
 </html>
