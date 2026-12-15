@@ -108,13 +108,21 @@ $extractDiscountInfo = static function (string $title, string $desc): string {
 
 // Direct Partner Portals for Travel & Shopping (Auto-monetized via Cuelinks JS)
 $travelPartners = [
-    ['name' => 'MakeMyTrip', 'tag' => 'Flights, Hotels & Holidays', 'offer' => 'Up to ₹5,000 Off on Domestic & Int. Flights', 'url' => 'https://bitli.in/2xXETWV', 'domain' => 'makemytrip.com', 'btn' => 'Book on MakeMyTrip'],
+    ['name' => 'MakeMyTrip', 'tag' => 'Flights, Hotels & Holidays', 'offer' => 'Up to ₹5,000 Off on Domestic & Int. Flights', 'url' => 'https://www.makemytrip.com/', 'domain' => 'makemytrip.com', 'btn' => 'Book on MakeMyTrip'],
     ['name' => 'Goibibo', 'tag' => 'Hotels, Flights & Cabs', 'offer' => 'Flat 15% Off on Hotel Bookings + Bank Deals', 'url' => 'https://www.goibibo.com/', 'domain' => 'goibibo.com', 'btn' => 'Book on Goibibo'],
     ['name' => 'EaseMyTrip', 'tag' => 'Zero Convenience Fee Flights', 'offer' => 'Save up to ₹3,000 on Flight & Bus Tickets', 'url' => 'https://www.easemytrip.com/', 'domain' => 'easemytrip.com', 'btn' => 'Book on EaseMyTrip'],
     ['name' => 'Cleartrip', 'tag' => 'Flights & Hotel Stays', 'offer' => 'Instant Bank Discounts on Round-Trip Flights', 'url' => 'https://www.cleartrip.com/', 'domain' => 'cleartrip.com', 'btn' => 'Book on Cleartrip'],
     ['name' => 'RedBus', 'tag' => 'Online Bus Ticket Booking', 'offer' => 'Up to ₹250 Off on AC Sleeper & Volvo Buses', 'url' => 'https://www.redbus.in/', 'domain' => 'redbus.in', 'btn' => 'Book Bus Ticket'],
-    ['name' => 'BookMyShow', 'tag' => 'Movies, Events & Live Shows', 'offer' => 'Buy 1 Get 1 & Bank Offers on Movie Tickets', 'url' => 'https://in.bookmyshow.com/', 'domain' => 'bookmyshow.com', 'btn' => 'Book Movie Tickets'],
+    ['name' => 'AbhiBus', 'tag' => 'Intercity & Volvo Bus Tickets', 'offer' => 'Flat ₹200 Cashback + Zero Booking Fee', 'url' => 'https://www.abhibus.com/', 'domain' => 'abhibus.com', 'btn' => 'Book on AbhiBus'],
+    ['name' => 'Ixigo', 'tag' => 'Flights, Trains & Bus Booking', 'offer' => 'Up to ₹1,500 Off on First Flight Booking', 'url' => 'https://www.ixigo.com/', 'domain' => 'ixigo.com', 'btn' => 'Book on Ixigo'],
+    ['name' => 'Yatra', 'tag' => 'Domestic Flights & Tour Packages', 'offer' => 'Save up to ₹4,000 with Partner Bank Cards', 'url' => 'https://www.yatra.com/', 'domain' => 'yatra.com', 'btn' => 'Book on Yatra'],
+    ['name' => 'OYO Rooms', 'tag' => 'Budget & Premium Hotel Stays', 'offer' => 'Up to 60% Off on Verified Hotel Stays', 'url' => 'https://www.oyorooms.com/', 'domain' => 'oyorooms.com', 'btn' => 'Book on OYO'],
+    ['name' => 'Booking.com', 'tag' => 'Hotels, Resorts & Stays Worldwide', 'offer' => 'Get 15% Off on Early Getaway Deals', 'url' => 'https://www.booking.com/', 'domain' => 'booking.com', 'btn' => 'Book on Booking.com'],
     ['name' => 'Agoda', 'tag' => 'India & Global Hotels', 'offer' => 'Up to 40% Off on Verified Hotel Stays', 'url' => 'https://www.agoda.com/', 'domain' => 'agoda.com', 'btn' => 'Book Hotel on Agoda'],
+    ['name' => 'BookMyShow', 'tag' => 'Movies, Events & Live Shows', 'offer' => 'Buy 1 Get 1 & Bank Offers on Movie Tickets', 'url' => 'https://in.bookmyshow.com/', 'domain' => 'bookmyshow.com', 'btn' => 'Book Movie Tickets'],
+    ['name' => 'PVR INOX', 'tag' => 'Cinema & IMAX Movie Tickets', 'offer' => 'Flat 20% Off on Food & Movie Combos', 'url' => 'https://www.pvrcinemas.com/', 'domain' => 'pvrcinemas.com', 'btn' => 'Book on PVR INOX'],
+    ['name' => 'Akbar Travels', 'tag' => 'International Flights & Visa', 'offer' => 'Up to ₹3,500 Off on International Airfare', 'url' => 'https://www.akbartravels.com/', 'domain' => 'akbartravels.com', 'btn' => 'Book on Akbar Travels'],
+    ['name' => 'Skyscanner', 'tag' => 'Compare Cheapest Flight Fares', 'offer' => 'Compare 100+ Airlines for Lowest Prices', 'url' => 'https://www.skyscanner.co.in/', 'domain' => 'skyscanner.co.in', 'btn' => 'Search on Skyscanner'],
     ['name' => 'IRCTC Tourism', 'tag' => 'Train & Tour Packages', 'offer' => 'Official Indian Railways Ticket & Holiday Portal', 'url' => 'https://www.irctc.co.in/', 'domain' => 'irctc.co.in', 'btn' => 'Book Train Ticket'],
 ];
 
