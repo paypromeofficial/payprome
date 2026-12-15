@@ -17,7 +17,17 @@ final class AdminController
         if ($admin === null) {
             return new Response(302, ['Location' => '/']);
         }
-
+$host = $_ENV['DB_HOST'] ?? getenv('DB_HOST') ?: '';
+        if ($host === '' || $host === '127.0.0.1') {
+            return $this->renderAdminView(
+                ['total_users' => 1, 'direct_users' => 0, 'prilixa_users' => 0, 'total_commission_paid' => 0],
+                [],
+                [],
+                [],
+                'Preview Mode: Connect AWS RDS (DB_HOST) in environment variables to store live users and commissions.',
+                'error'
+            );
+        }
         $pdo = Database::getConnection();
 
         // 1. Summary KPIs
@@ -195,6 +205,11 @@ final class AdminController
             return null;
         }
 
+        $host = $_ENV['DB_HOST'] ?? getenv('DB_HOST') ?: '';
+        if ($host === '' || $host === '127.0.0.1') {
+            return (($sessionUser['user_type'] ?? '') === 'admin') ? $sessionUser : null;
+        }
+
         $pdo = Database::getConnection();
         $stmt = $pdo->prepare("SELECT id, mobile, user_type, status FROM users WHERE id = :id LIMIT 1");
         $stmt->execute(['id' => (int)$sessionUser['id']]);
@@ -206,6 +221,7 @@ final class AdminController
 
         return $dbUser;
     }
+    
 
     private function renderAdminView(
         array $stats,
