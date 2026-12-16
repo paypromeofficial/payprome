@@ -131,8 +131,10 @@ $travelPartners = [
 ];
 
 // Direct Partner Portals for Health, Medicine & Ayurveda
+// Direct Partner Portals for Health, Medicine & Ayurveda
 $healthPartners = [
     ['name' => 'Zandu Care', 'tag' => 'Authentic Ayurvedic Medicines', 'offer' => 'Up to 30% Off on Ayurvedic Wellness & Supplements', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fzanducare.com%2F', 'domain' => 'zanducare.com', 'btn' => 'Shop Zandu Care'],
+    ['name' => 'Kapiva Ayurveda', 'tag' => 'Modern Ayurvedic Nutrition', 'offer' => 'Up to 30% Off on Shilajit, Juices & Skin Care', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fkapiva.in%2F', 'domain' => 'kapiva.in', 'btn' => 'Shop Kapiva'],
     ['name' => 'Jeena Sikho (Shuddhi)', 'tag' => 'Ayurvedic Care & Herbal Kits', 'offer' => 'Special Savings on Shuddhi Ayurveda Packages', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fstore.jeenasikho.com%2F', 'domain' => 'jeenasikho.com', 'btn' => 'Shop Jeena Sikho'],
     ['name' => 'Krishna Ayurved', 'tag' => 'Herbal Juices & Ayurveda', 'offer' => 'Direct Factory Savings on Ayurvedic Products', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fkrishnaayurved.com%2F', 'domain' => 'krishnaayurved.com', 'btn' => 'Shop Krishna Ayurved'],
 ];
@@ -242,7 +244,7 @@ foreach ($offers as $offer) {
 
     $textBlob = strtolower(($offer['title'] ?? '') . ' ' . ($offer['description'] ?? '') . ' ' . ($offer['category'] ?? ''));
     $isTravelOffer  = (bool) preg_match('/flight|hotel|bus|train|makemytrip|goibibo|easemytrip|cleartrip|redbus|agoda|booking|travel|holiday|ticket|movie|bookmyshow|airindia|akasa|indigo/i', $textBlob);
-    $isHealthOffer  = (bool) preg_match('/health|medicine|ayurved|zandu|jeena|krishna|pharma|1mg|lab|doctor|wellness/i', $textBlob);
+    $isHealthOffer  = (bool) preg_match('/medicine|ayurved|zandu|jeena|krishna|kapiva|pharma|1mg|pharmeasy|himalaya|healthkart|diagnostic|lab test|supplement/i', $textBlob);
     $isFinanceOffer = (bool) preg_match('/credit card|bank|loan|savings account|insurance|star health|zurich|kotak|sbi card|tata neu|hdfc|axis|idfc|indusind|kiwi|au bank/i', $textBlob);
 
     if ($activeTab === 'coupons' && !$hasValidCode) {
