@@ -124,6 +124,10 @@ $travelPartners = [
     ['name' => 'Booking.com', 'tag' => 'Hotels, Resorts & Stays Worldwide', 'offer' => 'Get 15% Off on Early Getaway Deals', 'url' => 'https://www.booking.com/', 'domain' => 'booking.com', 'btn' => 'Book on Booking.com'],
     ['name' => 'BookMyShow', 'tag' => 'Movies, Events & Live Shows', 'offer' => 'Buy 1 Get 1 & Bank Offers on Movie Tickets', 'url' => 'https://in.bookmyshow.com/', 'domain' => 'bookmyshow.com', 'btn' => 'Book Movie Tickets'],
     ['name' => 'IRCTC Tourism', 'tag' => 'Train & Tour Packages', 'offer' => 'Official Indian Railways Ticket & Holiday Portal', 'url' => 'https://www.irctc.co.in/', 'domain' => 'irctc.co.in', 'btn' => 'Book Train Ticket'],
+	['name' => 'Qatar Airways', 'tag' => 'International Luxury Flights', 'offer' => 'Special Global Flight Fares & World-Class Comfort', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fwww.qatarairways.com', 'domain' => 'qatarairways.com', 'btn' => 'Book Qatar Airways'],
+    ['name' => 'RailYatri', 'tag' => 'Train Tickets, PNR & Bus Booking', 'offer' => 'Instant IRCTC Train Ticket & Outstation Bus Deals', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fwww.railyatri.in%2F', 'domain' => 'railyatri.in', 'btn' => 'Book on RailYatri'],
+    ['name' => 'Trivago', 'tag' => 'Compare Lowest Hotel Prices', 'offer' => 'Compare 100+ Booking Sites for Best Hotel Rates', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fwww.trivago.sg%2F', 'domain' => 'trivago.in', 'btn' => 'Compare Hotels'],
+    ['name' => 'MoreTickets', 'tag' => 'Concerts, Live Events & Shows', 'offer' => 'Book Live Event, Concert & Entertainment Passes', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fwww.moretickets.com%2F', 'domain' => 'moretickets.com', 'btn' => 'Book Event Tickets'],
 ];
 
 // Direct Partner Portals for Health, Medicine & Ayurveda
@@ -142,6 +146,11 @@ $financePartners = [
     ['name' => 'IndusInd Credit Card', 'tag' => 'Instant Digital Credit Card', 'offer' => '100% Paperless Process + Instant Approval', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Finduseasycredit.indusind.bank.in%2Fcustomer%2Fcredit-card%2Flead', 'domain' => 'indusind.com', 'btn' => 'Apply IndusInd Card'],
     ['name' => 'Kiwi UPI Credit Card', 'tag' => 'RuPay Credit Card on UPI', 'offer' => 'Scan & Pay via UPI with Instant Cashback', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fapply.gokiwi.in%2F', 'domain' => 'gokiwi.in', 'btn' => 'Apply Kiwi Card'],
     ['name' => 'Kotak 811 Savings Account', 'tag' => 'Zero-Balance Digital Account', 'offer' => 'Open Online Bank Account in 5 Mins with Video KYC', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fwww.kotak811.com%2Fopen-zero-balance-savings-account', 'domain' => 'kotak811.com', 'btn' => 'Open Kotak 811'],
+	['name' => 'SBI Credit Card', 'tag' => 'SimplySAVE, Cashback & Prime Cards', 'offer' => 'Instant Online Application + Reward Points & Fuel Waiver', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fwww.sbicard.com%2Fcorecards%2F', 'domain' => 'sbicard.com', 'btn' => 'Apply SBI Card'],
+    ['name' => 'Tata Neu HDFC Card', 'tag' => 'Up to 10% Back as NeuCoins', 'offer' => 'Earn NeuCoins on UPI, Grocery, Flights & Tata Brands', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fwww.tataneu.com%2Fcreditcard%2F', 'domain' => 'tataneu.com', 'btn' => 'Apply Tata Neu Card'],
+    ['name' => 'LoanHub India', 'tag' => 'Instant Personal & Business Loans', 'offer' => 'Quick Digital Loan Approval with Minimal Documentation', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Floanhubindia.com%2Fapply-now%2F', 'domain' => 'loanhubindia.com', 'btn' => 'Apply for Loan'],
+    ['name' => 'Star Health Insurance', 'tag' => 'Family & Individual Health Plans', 'offer' => 'Cashless Treatment at 14,000+ Network Hospitals', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fwww.starhealth.in%2Flp%2Fhealth-insurance%2Faffiliate%2F', 'domain' => 'starhealth.in', 'btn' => 'Get Health Quote'],
+    ['name' => 'Zurich Kotak Car Insurance', 'tag' => 'Comprehensive & Third-Party Car Cover', 'offer' => 'Instant Policy Issuance + Cashless Garage Network', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fwww.zurichkotak.com%2Fmotor-insurance%2Fcar-insurance', 'domain' => 'zurichkotak.com', 'btn' => 'Insure Your Car'],
 ];
 
 // Direct Partner Portals for Online Shopping & Services
@@ -171,6 +180,21 @@ $shoppingPartners = [
     ['name' => 'BigRock', 'tag' => 'Domains, Hosting & Business Email', 'offer' => 'Up to 60% Off on .IN/.COM Domains & Web Hosting', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fwww.bigrock.in', 'domain' => 'bigrock.in', 'btn' => 'Buy on BigRock'],
     ['name' => 'Domain.com', 'tag' => 'Domain Names & SSL Certificates', 'offer' => 'Instant Domain Registration + Website Builder', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fwww.domain.com%2F', 'domain' => 'domain.com', 'btn' => 'Visit Domain.com'],
     ['name' => '360 Total Security', 'tag' => 'PC Antivirus & Cyber Protection', 'offer' => 'Up to 35% Off on Premium Antivirus License', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fwww.360totalsecurity.com', 'domain' => '360totalsecurity.com', 'btn' => 'Get Antivirus'],
+	
+    
+    ['name' => 'Realme India', 'tag' => '5G Smartphones, Narzo & Audio', 'offer' => 'Official Store Flash Deals + Instant Bank Off', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fwww.realme.com%2Fin%2F', 'domain' => 'realme.com', 'btn' => 'Shop Realme'],
+    ['name' => 'ShopClues', 'tag' => 'Budget Fashion, Gadgets & Home', 'offer' => 'Wholesale Deals & Daily Flash Discounts', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fwww.shopclues.com%2F', 'domain' => 'shopclues.com', 'btn' => 'Shop on ShopClues'],
+    ['name' => 'Libas', 'tag' => 'Women\'s Ethnic & Fusion Wear', 'offer' => 'Up to 60% Off on Kurtas, Suits & Festive Wear', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fwww.libas.in%2F', 'domain' => 'libas.in', 'btn' => 'Shop on Libas'],
+    ['name' => 'Pantaloons', 'tag' => 'Family Fashion & Trendy Apparel', 'offer' => 'Flat 40%–60% Off on Men, Women & Kids Fashion', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fwww.pantaloons.com%2F', 'domain' => 'pantaloons.com', 'btn' => 'Shop Pantaloons'],
+    ['name' => 'Pepe Jeans', 'tag' => 'Denim, Casual Shirts & T-Shirts', 'offer' => 'Up to 50% Off on Original Denim & Casuals', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fwww.pepejeans.in%2F', 'domain' => 'pepejeans.in', 'btn' => 'Shop Pepe Jeans'],
+    ['name' => 'Tanishq (Tata)', 'tag' => 'Gold, Diamond & Solitaire Jewelry', 'offer' => '100% Certified Gold & Diamond Jewelry Collection', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fwww.tanishq.co.in%2F', 'domain' => 'tanishq.co.in', 'btn' => 'Explore Tanishq'],
+    ['name' => 'Timex India', 'tag' => 'Analog, Digital & Smart Watches', 'offer' => 'Up to 45% Off on Original Timex Watches', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fshop.timexindia.com%2F', 'domain' => 'timexindia.com', 'btn' => 'Shop Timex'],
+    ['name' => 'Whirlpool India', 'tag' => 'Refrigerators, Washing Machines & ACs', 'offer' => 'Direct Brand Discounts + No-Cost EMI & Warranty', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Findia.whirlpool.in%2F', 'domain' => 'whirlpoolindia.com', 'btn' => 'Shop Whirlpool'],
+    ['name' => 'Livpure Smart', 'tag' => 'RO Water Purifiers & Subscriptions', 'offer' => 'Zero Maintenance RO Plans & Purifier Deals', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fwww.livpuresmart.com%2Fro-subscription%2Fnlp', 'domain' => 'livpuresmart.com', 'btn' => 'Get Livpure RO'],
+    ['name' => 'Milton', 'tag' => 'Thermosteel Bottles, Lunch Boxes & Kitchen', 'offer' => 'Up to 40% Off on Insulated Flasks & Kitchenware', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fwww.milton.in%2F', 'domain' => 'milton.in', 'btn' => 'Shop Milton'],
+    ['name' => 'MyTrident', 'tag' => 'Luxury Bedsheets, Towels & Home Linen', 'offer' => 'Flat 35%–50% Off on Premium Cotton Bedsheets', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fmytrident.com%2F', 'domain' => 'mytrident.com', 'btn' => 'Shop MyTrident'],
+    ['name' => 'Sleepwell', 'tag' => 'Orthopedic Mattresses & Pillows', 'offer' => 'Up to 25% Off + Free Pillows on Mattresses', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fwww.mysleepwell.com', 'domain' => 'mysleepwell.com', 'btn' => 'Shop Sleepwell'],
+    ['name' => 'Corel Software', 'tag' => 'CorelDRAW Graphics & Design Suite', 'offer' => 'Official License Deals for Graphic Designers', 'url' => 'https://linksredirect.com/?cid=341585&source=linkkit&url=https%3A%2F%2Fwww.corel.com', 'domain' => 'corel.com', 'btn' => 'Explore Corel'],
 ];
 
 // Automatically append ALL other shopping brands connected via Cuelinks API
@@ -219,7 +243,7 @@ foreach ($offers as $offer) {
     $textBlob = strtolower(($offer['title'] ?? '') . ' ' . ($offer['description'] ?? '') . ' ' . ($offer['category'] ?? ''));
     $isTravelOffer  = (bool) preg_match('/flight|hotel|bus|train|makemytrip|goibibo|easemytrip|cleartrip|redbus|agoda|booking|travel|holiday|ticket|movie|bookmyshow|airindia|akasa|indigo/i', $textBlob);
     $isHealthOffer  = (bool) preg_match('/health|medicine|ayurved|zandu|jeena|krishna|pharma|1mg|lab|doctor|wellness/i', $textBlob);
-    $isFinanceOffer = (bool) preg_match('/credit card|bank|loan|savings account|hdfc|axis|idfc|indusind|kotak|kiwi|au bank/i', $textBlob);
+    $isFinanceOffer = (bool) preg_match('/credit card|bank|loan|savings account|insurance|star health|zurich|kotak|sbi card|tata neu|hdfc|axis|idfc|indusind|kiwi|au bank/i', $textBlob);
 
     if ($activeTab === 'coupons' && !$hasValidCode) {
         continue;
