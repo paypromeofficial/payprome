@@ -37,6 +37,14 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
                         <i class="fa-solid fa-plane-departure text-sky-300 text-sm"></i>
                         <span class="text-xs font-bold text-white">Ticket &amp; Travel</span>
                     </a>
+					<a href="/offers?tab=health" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl px-3.5 py-2.5 transition">
+                        <i class="fa-solid fa-heart-pulse text-lime-400 text-sm"></i>
+                        <span class="text-xs font-bold text-white">Health &amp; Ayurveda</span>
+                    </a>
+                    <a href="/offers?tab=finance" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl px-3.5 py-2.5 transition">
+                        <i class="fa-solid fa-credit-card text-yellow-300 text-sm"></i>
+                        <span class="text-xs font-bold text-white">Cards &amp; Banking</span>
+                    </a>
                 </div>
 
                 <div class="grid grid-cols-3 gap-4 pt-3 border-t border-white/15 text-center sm:text-left">
@@ -368,7 +376,7 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
         </a>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         <!-- Card 1: Recharge & Bills -->
         <a href="#bill-desk" class="group bg-white rounded-2xl border border-slate-200 hover:border-promeBlue p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
             <div>
@@ -430,6 +438,37 @@ $e = static fn(string $str): string => htmlspecialchars($str, ENT_QUOTES | ENT_S
             </div>
             <span class="text-xs font-extrabold text-sky-600 group-hover:translate-x-1 transition inline-flex items-center gap-1">
                 Open Ticket &amp; Travel <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </span>
+        </a>
+		<!-- Card 5: Health & Ayurveda -->
+        <a href="/offers?tab=health" class="group bg-white rounded-2xl border border-slate-200 hover:border-lime-600 p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+            <div>
+                <div class="w-12 h-12 rounded-2xl bg-lime-50 text-lime-700 group-hover:bg-lime-600 group-hover:text-white flex items-center justify-center text-xl transition mb-4">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">Health &amp; Ayurveda</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                    Order authentic Ayurvedic medicines, herbal juices &amp; wellness kits from Zandu Care, Jeena Sikho &amp; Krishna Ayurved.
+                </p>
+            </div>
+            <span class="text-xs font-extrabold text-lime-700 group-hover:translate-x-1 transition inline-flex items-center gap-1">
+                Explore Health &amp; Ayurveda <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </span>
+        </a>
+
+        <!-- Card 6: Cards & Banking -->
+        <a href="/offers?tab=finance" class="group bg-white rounded-2xl border border-slate-200 hover:border-indigo-600 p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+            <div>
+                <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center text-xl transition mb-4">
+                    <i class="fa-solid fa-credit-card"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">Cards &amp; Banking</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                    Apply online for HDFC, AU Bank, Axis, IDFC FIRST, IndusInd &amp; Kiwi Credit Cards or open a Kotak 811 Zero-Balance A/c.
+                </p>
+            </div>
+            <span class="text-xs font-extrabold text-indigo-600 group-hover:translate-x-1 transition inline-flex items-center gap-1">
+                Apply for Cards &amp; A/c <i class="fa-solid fa-chevron-right text-[10px]"></i>
             </span>
         </a>
     </div>
